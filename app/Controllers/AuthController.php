@@ -37,6 +37,10 @@ class AuthController extends BaseController
             return redirect()->back()->withInput()->with('error', 'Invalid email or password.');
         }
 
+        if ((int) ($user['is_active'] ?? 1) !== 1) {
+            return redirect()->back()->withInput()->with('error', 'Your account is currently suspended. Please contact support.');
+        }
+
         $this->startUserSession($user);
 
         return redirect()->to($this->dashboardUrlForRole((string) $user['role']))

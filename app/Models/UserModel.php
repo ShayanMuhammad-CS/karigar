@@ -18,6 +18,7 @@ class UserModel extends Model
         'phone',
         'password',
         'role',
+        'is_active',
         'profile_photo',
     ];
 
