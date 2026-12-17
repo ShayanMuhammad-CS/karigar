@@ -13,6 +13,7 @@ desktop.ini
 .env.*
 !.env.example
 !.env.production.example
+!.env.infinityfree.example
 
 # Logs & Temp
 *.log
