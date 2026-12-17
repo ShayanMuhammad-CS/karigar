@@ -1,12 +1,78 @@
-/* Karigar marketplace styles */
-body {
-    background-color: #ffffff;
+/* Karigar Brand Design System & Marketplace Styles */
+:root {
+    --karigar-navy: #003366;
+    --karigar-navy-dark: #002244;
+    --karigar-orange: #f59e0b;
+    --karigar-orange-dark: #d97706;
+    --bs-primary: #003366;
+    --bs-primary-rgb: 0, 51, 102;
+    --bs-link-color: #003366;
+    --bs-link-hover-color: #002244;
 }
 
-.navbar .nav-link,
-.navbar .btn,
-.navbar .dropdown-toggle {
+body {
+    background-color: #ffffff;
+    color: #1e293b;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--karigar-navy);
+    --bs-btn-border-color: var(--karigar-navy);
+    --bs-btn-hover-bg: var(--karigar-navy-dark);
+    --bs-btn-hover-border-color: var(--karigar-navy-dark);
+    --bs-btn-active-bg: var(--karigar-navy-dark);
+    --bs-btn-active-border-color: var(--karigar-navy-dark);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--karigar-navy);
+    --bs-btn-border-color: var(--karigar-navy);
+    --bs-btn-hover-bg: var(--karigar-navy);
+    --bs-btn-hover-border-color: var(--karigar-navy);
+    --bs-btn-active-bg: var(--karigar-navy);
+    --bs-btn-active-border-color: var(--karigar-navy);
+}
+
+.nav-pills .nav-link.active,
+.list-group-item.active {
+    background-color: var(--karigar-navy);
+    border-color: var(--karigar-navy);
+}
+
+/* Navbar Alignment & Polish */
+.karigar-navbar .nav-link,
+.karigar-navbar .btn,
+.karigar-navbar .dropdown-toggle {
     white-space: nowrap;
+}
+
+.karigar-navbar .nav-link {
+    color: #334155;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.4rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.karigar-navbar .nav-link:hover {
+    color: var(--karigar-navy);
+    background-color: #f1f5f9;
+}
+
+.karigar-navbar .nav-link.active {
+    color: var(--karigar-navy);
+    background-color: rgba(0, 51, 102, 0.08);
+    font-weight: 600;
+}
+
+.karigar-navbar .nav-link i {
+    color: var(--karigar-navy);
+    font-size: 1rem;
+    line-height: 1;
 }
 
 .card-hover {
@@ -15,7 +81,7 @@ body {
 
 .card-hover:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 0.5rem 1rem rgba(0, 51, 102, 0.08) !important;
 }
 
 .job-thumb {

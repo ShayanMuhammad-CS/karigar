@@ -6,7 +6,8 @@ $userName   = (string) ($session->get('user_name') ?? '');
 $unreadNotifCount = $isLoggedIn
     ? (new \App\Models\NotificationModel())->getUnreadCount((int) $session->get('user_id'))
     : 0;
-$dashUrl    = match ($userRole) {
+$currentPath = trim(uri_string(), '/');
+$dashUrl     = match ($userRole) {
     'admin'    => site_url('admin/dashboard'),
     'provider' => site_url('provider/dashboard'),
     default    => site_url('customer/dashboard'),
@@ -24,48 +25,48 @@ $dashUrl    = match ($userRole) {
     <?= $this->renderSection('styles') ?>
 </head>
 <body class="d-flex flex-column min-vh-100">
-    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm karigar-navbar py-2">
         <div class="container">
-            <a class="navbar-brand py-1 d-flex align-items-center" href="<?= site_url('/') ?>">
+            <a class="navbar-brand py-0 me-lg-4 d-flex align-items-center" href="<?= site_url('/') ?>">
                 <img src="<?= base_url('assets/images/karigar-logo.png') ?>" alt="Karigar - Find, Book, Get It Done" height="42" class="d-inline-block align-top">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#karigarNav" aria-controls="karigarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="karigarNav">
-                <ul class="navbar-nav me-auto gap-lg-1">
+                <ul class="navbar-nav me-auto align-items-lg-center gap-1">
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('services') ?>"><i class="bi bi-grid me-1"></i>Services</a>
+                        <a class="nav-link <?= str_starts_with($currentPath, 'services') ? 'active' : '' ?>" href="<?= site_url('services') ?>"><i class="bi bi-grid"></i><span>Services</span></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('providers') ?>"><i class="bi bi-search me-1"></i>Find Providers</a>
+                        <a class="nav-link <?= str_starts_with($currentPath, 'providers') ? 'active' : '' ?>" href="<?= site_url('providers') ?>"><i class="bi bi-search"></i><span>Find Providers</span></a>
                     </li>
                     <?php if ($isLoggedIn && $userRole === 'customer'): ?>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= site_url('customer/jobs') ?>"><i class="bi bi-briefcase me-1"></i>My Jobs</a>
+                            <a class="nav-link <?= $currentPath === 'customer/jobs' ? 'active' : '' ?>" href="<?= site_url('customer/jobs') ?>"><i class="bi bi-briefcase"></i><span>My Jobs</span></a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= site_url('customer/bookings') ?>"><i class="bi bi-calendar-check me-1"></i>My Bookings</a>
+                            <a class="nav-link <?= str_starts_with($currentPath, 'customer/bookings') ? 'active' : '' ?>" href="<?= site_url('customer/bookings') ?>"><i class="bi bi-calendar-check"></i><span>My Bookings</span></a>
                         </li>
-                        <li class="nav-item ms-lg-1 d-flex align-items-center">
-                            <a class="btn btn-primary btn-sm" href="<?= site_url('customer/jobs/create') ?>"><i class="bi bi-plus-circle me-1"></i>Post a Job</a>
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-primary btn-sm px-3 d-inline-flex align-items-center gap-1" href="<?= site_url('customer/jobs/create') ?>"><i class="bi bi-plus-circle"></i><span>Post a Job</span></a>
                         </li>
                     <?php elseif ($isLoggedIn && $userRole === 'provider'): ?>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= site_url('provider/jobs') ?>"><i class="bi bi-card-checklist me-1"></i>Matching Jobs</a>
+                            <a class="nav-link <?= str_starts_with($currentPath, 'provider/jobs') ? 'active' : '' ?>" href="<?= site_url('provider/jobs') ?>"><i class="bi bi-card-checklist"></i><span>Matching Jobs</span></a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= site_url('provider/quotations') ?>"><i class="bi bi-file-earmark-text me-1"></i>My Quotes</a>
+                            <a class="nav-link <?= str_starts_with($currentPath, 'provider/quotations') ? 'active' : '' ?>" href="<?= site_url('provider/quotations') ?>"><i class="bi bi-file-earmark-text"></i><span>My Quotes</span></a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= site_url('provider/bookings') ?>"><i class="bi bi-calendar-check me-1"></i>Bookings</a>
+                            <a class="nav-link <?= str_starts_with($currentPath, 'provider/bookings') ? 'active' : '' ?>" href="<?= site_url('provider/bookings') ?>"><i class="bi bi-calendar-check"></i><span>Bookings</span></a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= site_url('provider/profile/edit') ?>"><i class="bi bi-sliders me-1"></i>Offerings</a>
+                            <a class="nav-link <?= str_starts_with($currentPath, 'provider/profile') ? 'active' : '' ?>" href="<?= site_url('provider/profile/edit') ?>"><i class="bi bi-sliders"></i><span>Offerings</span></a>
                         </li>
                     <?php elseif ($isLoggedIn && $userRole === 'admin'): ?>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= site_url('admin/dashboard') ?>"><i class="bi bi-speedometer2 me-1"></i>Admin Panel</a>
+                            <a class="nav-link <?= str_starts_with($currentPath, 'admin') ? 'active' : '' ?>" href="<?= site_url('admin/dashboard') ?>"><i class="bi bi-speedometer2"></i><span>Admin Panel</span></a>
                         </li>
                     <?php endif; ?>
                 </ul>
