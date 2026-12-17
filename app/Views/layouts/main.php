@@ -34,7 +34,7 @@ $dashUrl    = match ($userRole) {
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="karigarNav">
-                <ul class="navbar-nav me-auto">
+                <ul class="navbar-nav me-auto gap-lg-1">
                     <li class="nav-item">
                         <a class="nav-link" href="<?= site_url('services') ?>"><i class="bi bi-grid me-1"></i>Services</a>
                     </li>
@@ -48,8 +48,8 @@ $dashUrl    = match ($userRole) {
                         <li class="nav-item">
                             <a class="nav-link" href="<?= site_url('customer/bookings') ?>"><i class="bi bi-calendar-check me-1"></i>My Bookings</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= site_url('customer/jobs/create') ?>"><i class="bi bi-plus-circle me-1"></i>Post a Job</a>
+                        <li class="nav-item ms-lg-1 d-flex align-items-center">
+                            <a class="btn btn-primary btn-sm" href="<?= site_url('customer/jobs/create') ?>"><i class="bi bi-plus-circle me-1"></i>Post a Job</a>
                         </li>
                     <?php elseif ($isLoggedIn && $userRole === 'provider'): ?>
                         <li class="nav-item">
@@ -62,49 +62,46 @@ $dashUrl    = match ($userRole) {
                             <a class="nav-link" href="<?= site_url('provider/bookings') ?>"><i class="bi bi-calendar-check me-1"></i>Bookings</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= site_url('provider/profile/edit') ?>"><i class="bi bi-sliders me-1"></i>My Offerings</a>
+                            <a class="nav-link" href="<?= site_url('provider/profile/edit') ?>"><i class="bi bi-sliders me-1"></i>Offerings</a>
                         </li>
                     <?php elseif ($isLoggedIn && $userRole === 'admin'): ?>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= site_url('admin/complaints') ?>"><i class="bi bi-flag me-1"></i>Complaints</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= site_url('admin/reviews') ?>"><i class="bi bi-star me-1"></i>Moderate Reviews</a>
+                            <a class="nav-link" href="<?= site_url('admin/dashboard') ?>"><i class="bi bi-speedometer2 me-1"></i>Admin Panel</a>
                         </li>
                     <?php endif; ?>
                 </ul>
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
                     <?php if ($isLoggedIn): ?>
                         <li class="nav-item">
-                            <a class="nav-link position-relative" href="<?= site_url('notifications') ?>" title="Notifications">
+                            <a class="nav-link position-relative" href="<?= site_url('notifications') ?>" title="Notifications" aria-label="Notifications">
                                 <i class="bi bi-bell"></i>
                                 <?php if ($unreadNotifCount > 0): ?>
                                     <span class="badge rounded-pill bg-danger ms-1"><?= $unreadNotifCount ?></span>
                                 <?php endif; ?>
                             </a>
                         </li>
-                        <?php if ($userRole !== 'admin'): ?>
-                            <li class="nav-item">
-                                <a class="nav-link" href="<?= site_url('complaints') ?>"><i class="bi bi-flag me-1"></i>Complaints</a>
-                            </li>
-                        <?php endif; ?>
-                        <li class="nav-item">
-                            <span class="navbar-text text-light small me-2">
-                                <?= esc($userName) ?>
-                                <span class="badge bg-primary text-uppercase ms-1"><?= esc($userRole) ?></span>
-                            </span>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= $dashUrl ?>">Dashboard</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= site_url('profile') ?>">Profile</a>
-                        </li>
-                        <li class="nav-item">
-                            <form action="<?= site_url('logout') ?>" method="post" class="d-inline">
-                                <?= csrf_field() ?>
-                                <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
-                            </form>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" id="userAccountDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle"></i>
+                                <span><?= esc($userName) ?></span>
+                                <span class="badge bg-primary text-uppercase"><?= esc($userRole) ?></span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="userAccountDropdown">
+                                <li><a class="dropdown-item" href="<?= $dashUrl ?>"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+                                <li><a class="dropdown-item" href="<?= site_url('profile') ?>"><i class="bi bi-person me-2"></i>Profile</a></li>
+                                <?php if ($userRole !== 'admin'): ?>
+                                    <li><a class="dropdown-item" href="<?= site_url('complaints') ?>"><i class="bi bi-flag me-2"></i>Complaints</a></li>
+                                <?php endif; ?>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form action="<?= site_url('logout') ?>" method="post" class="m-0">
+                                        <?= csrf_field() ?>
+                                        <button type="submit" class="dropdown-item text-danger">
+                                            <i class="bi bi-box-arrow-right me-2"></i>Logout
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
                         </li>
                     <?php else: ?>
                         <li class="nav-item">
