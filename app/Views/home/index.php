@@ -67,18 +67,25 @@
 </section>
 
 <section class="mb-2">
+    <?php use App\Libraries\CatalogIcons; ?>
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="h4 mb-0">Service Categories</h2>
-        <a href="<?= site_url('services') ?>" class="btn btn-sm btn-outline-primary">View Full Catalog</a>
+        <h2 class="h4 mb-0"><i class="bi bi-grid-1x2 text-primary me-2"></i>Service Categories</h2>
+        <a href="<?= site_url('services') ?>" class="btn btn-sm btn-outline-primary">View Full Catalog <i class="bi bi-arrow-right ms-1"></i></a>
     </div>
     <div class="row g-3">
         <?php foreach ($categories as $cat): ?>
+            <?php $catIcon = CatalogIcons::forCategory((string) $cat['name']); ?>
             <div class="col-sm-6 col-lg-4">
                 <a href="<?= site_url('services?category=' . (int) $cat['id']) ?>" class="text-decoration-none text-dark">
-                    <div class="card h-100 border-0 shadow-sm card-hover">
+                    <div class="card h-100 border shadow-sm card-hover">
                         <div class="card-body">
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h3 class="h5 mb-0"><?= esc($cat['name']) ?></h3>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="rounded-3 bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center" style="width: 34px; height: 34px;">
+                                        <i class="bi <?= $catIcon ?>"></i>
+                                    </span>
+                                    <h3 class="h5 mb-0"><?= esc($cat['name']) ?></h3>
+                                </div>
                                 <span class="badge bg-light text-primary border"><?= (int) $cat['service_count'] ?> services</span>
                             </div>
                             <p class="small text-muted mb-0"><?= esc($cat['description'] ?? '') ?></p>
