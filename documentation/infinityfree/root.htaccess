@@ -1,0 +1,22 @@
+# InfinityFree Root .htaccess (place directly inside htdocs/.htaccess)
+# 1. Blocks direct web access to sensitive framework/config files inside htdocs/
+# 2. Routes all other requests into public/
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block access to hidden files/directories (.env, .git, etc.)
+    RewriteRule ^\. - [F,L]
+
+    # Block direct web access to internal CodeIgniter & project directories
+    RewriteRule ^(app|writable|vendor|tests|documentation|memory)(/|$) - [F,L]
+
+    # Block direct access to root project files
+    RewriteRule ^(composer\.(json|lock)|spark|env|phpunit\.dist\.xml|preload\.php|builds|LICENSE|README\.md|.*\.drawio)$ - [F,L]
+
+    # Forward all other requests to public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
