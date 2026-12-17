@@ -7,16 +7,16 @@
             <span class="badge bg-primary-subtle text-primary border border-primary-subtle mb-2">
                 Trusted Local Services Platform
             </span>
-            <h1 class="display-6 fw-bold mb-3">Find skilled local professionals for every home &amp; office job.</h1>
+            <h1 class="display-6 fw-bold mb-3">Find trusted local services &amp; skilled professionals for every job.</h1>
             <p class="text-muted mb-4">
-                Post a job request in minutes, compare transparent quotations from verified local providers, and book with confidence.
+                Browse verified local service providers by city and area—or post a job request in minutes to compare transparent quotations and book with confidence.
             </p>
             <form action="<?= site_url('providers') ?>" method="get" class="row g-2 mb-3">
                 <div class="col-sm-6">
-                    <input type="text" name="q" class="form-control" placeholder="What service do you need? (e.g. Electrician)">
+                    <input type="text" name="q" class="form-control" placeholder="Service or skill (e.g. Electrician)">
                 </div>
                 <div class="col-sm-4">
-                    <input type="text" name="city" class="form-control" placeholder="City (e.g. Islamabad)">
+                    <input type="text" name="city" class="form-control" placeholder="City (e.g. Mardan)">
                 </div>
                 <div class="col-sm-2 d-grid">
                     <button type="submit" class="btn btn-primary">Search</button>
@@ -28,12 +28,15 @@
                         <i class="bi bi-plus-circle me-1"></i>Post a Job Request
                     </a>
                 <?php elseif (! session()->get('isLoggedIn')): ?>
-                    <a href="<?= site_url('register') ?>" class="btn btn-outline-primary">
+                    <a href="<?= site_url('register') ?>" class="btn btn-primary">
                         <i class="bi bi-person-plus me-1"></i>Get Started Free
                     </a>
                 <?php endif; ?>
-                <a href="<?= site_url('services') ?>" class="btn btn-outline-secondary">
-                    <i class="bi bi-grid me-1"></i>Browse All Services
+                <a href="<?= site_url('services') ?>" class="btn btn-outline-primary">
+                    <i class="bi bi-grid me-1"></i>Browse Services
+                </a>
+                <a href="<?= site_url('providers') ?>" class="btn btn-outline-secondary">
+                    <i class="bi bi-search me-1"></i>Find Providers
                 </a>
             </div>
         </div>
@@ -41,24 +44,24 @@
             <div class="bg-light rounded-3 p-4 border">
                 <h2 class="h6 text-uppercase text-muted mb-3">How Karigar Works</h2>
                 <div class="d-flex gap-3 mb-3">
-                    <span class="badge bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width:32px;height:32px;">1</span>
+                    <span class="badge bg-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:32px;height:32px;">1</span>
                     <div>
-                        <div class="fw-semibold small">Post Your Job Request</div>
-                        <div class="text-muted small">Describe the task, add up to 3 photos, and set your location.</div>
+                        <div class="fw-semibold small">Browse Services or Post a Job</div>
+                        <div class="text-muted small">Discover verified local providers by city &amp; area, or post a job request with up to 3 photos.</div>
                     </div>
                 </div>
                 <div class="d-flex gap-3 mb-3">
-                    <span class="badge bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width:32px;height:32px;">2</span>
+                    <span class="badge bg-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:32px;height:32px;">2</span>
                     <div>
-                        <div class="fw-semibold small">Compare Provider Quotations</div>
-                        <div class="text-muted small">Review pricing, estimated timelines, and verified ratings side by side.</div>
+                        <div class="fw-semibold small">Compare Quotations &amp; Connect</div>
+                        <div class="text-muted small">Compare pricing, timelines, and ratings side by side—or reach providers directly.</div>
                     </div>
                 </div>
                 <div class="d-flex gap-3">
-                    <span class="badge bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width:32px;height:32px;">3</span>
+                    <span class="badge bg-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:32px;height:32px;">3</span>
                     <div>
-                        <div class="fw-semibold small">Confirm Booking &amp; Review</div>
-                        <div class="text-muted small">Coordinate via booking messages and rate the provider after completion.</div>
+                        <div class="fw-semibold small">Book, Track &amp; Review</div>
+                        <div class="text-muted small">Confirm your booking, coordinate via messages, and rate the provider after completion.</div>
                     </div>
                 </div>
             </div>
