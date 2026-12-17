@@ -26,7 +26,18 @@ $routes->group('', ['filter' => 'auth'], static function (RouteCollection $route
 
 // Role-Protected Dashboard & Management Routes
 $routes->get('customer/dashboard', 'DashboardController::customer', ['filter' => ['auth', 'role:customer']]);
+$routes->get('customer/jobs', 'CustomerJobController::index', ['filter' => ['auth', 'role:customer']]);
+$routes->get('customer/jobs/create', 'CustomerJobController::create', ['filter' => ['auth', 'role:customer']]);
+$routes->post('customer/jobs', 'CustomerJobController::store', ['filter' => ['auth', 'role:customer']]);
+$routes->get('customer/jobs/(:num)', 'CustomerJobController::show/$1', ['filter' => ['auth', 'role:customer']]);
+$routes->get('customer/jobs/(:num)/edit', 'CustomerJobController::edit/$1', ['filter' => ['auth', 'role:customer']]);
+$routes->post('customer/jobs/(:num)/update', 'CustomerJobController::update/$1', ['filter' => ['auth', 'role:customer']]);
+$routes->post('customer/jobs/(:num)/close', 'CustomerJobController::close/$1', ['filter' => ['auth', 'role:customer']]);
+
 $routes->get('provider/dashboard', 'DashboardController::provider', ['filter' => ['auth', 'role:provider']]);
 $routes->get('provider/profile/edit', 'ProviderProfileController::edit', ['filter' => ['auth', 'role:provider']]);
 $routes->post('provider/profile/update', 'ProviderProfileController::update', ['filter' => ['auth', 'role:provider']]);
+$routes->get('provider/jobs', 'ProviderJobController::index', ['filter' => ['auth', 'role:provider']]);
+$routes->get('provider/jobs/(:num)', 'ProviderJobController::show/$1', ['filter' => ['auth', 'role:provider']]);
+
 $routes->get('admin/dashboard', 'DashboardController::admin', ['filter' => ['auth', 'role:admin']]);

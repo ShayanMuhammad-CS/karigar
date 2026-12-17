@@ -16,24 +16,43 @@ $dashUrl    = match ($userRole) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= esc($title ?? 'Karigar') ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" crossorigin="anonymous">
     <link href="<?= base_url('assets/css/app.css') ?>" rel="stylesheet">
     <?= $this->renderSection('styles') ?>
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
         <div class="container">
-            <a class="navbar-brand fw-semibold" href="<?= site_url('/') ?>">Karigar</a>
+            <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="<?= site_url('/') ?>">
+                <i class="bi bi-tools text-primary"></i>
+                <span>Karigar</span>
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#karigarNav" aria-controls="karigarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="karigarNav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('services') ?>">Services</a>
+                        <a class="nav-link" href="<?= site_url('services') ?>"><i class="bi bi-grid me-1"></i>Services</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('providers') ?>">Find Providers</a>
+                        <a class="nav-link" href="<?= site_url('providers') ?>"><i class="bi bi-search me-1"></i>Find Providers</a>
                     </li>
+                    <?php if ($isLoggedIn && $userRole === 'customer'): ?>
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= site_url('customer/jobs') ?>"><i class="bi bi-briefcase me-1"></i>My Job Requests</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= site_url('customer/jobs/create') ?>"><i class="bi bi-plus-circle me-1"></i>Post a Job</a>
+                        </li>
+                    <?php elseif ($isLoggedIn && $userRole === 'provider'): ?>
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= site_url('provider/jobs') ?>"><i class="bi bi-card-checklist me-1"></i>Matching Jobs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= site_url('provider/profile/edit') ?>"><i class="bi bi-sliders me-1"></i>My Offerings</a>
+                        </li>
+                    <?php endif; ?>
                 </ul>
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
                     <?php if ($isLoggedIn): ?>
