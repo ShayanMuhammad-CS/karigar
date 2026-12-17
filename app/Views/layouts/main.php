@@ -26,9 +26,8 @@ $dashUrl    = match ($userRole) {
 <body class="d-flex flex-column min-vh-100">
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
         <div class="container">
-            <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="<?= site_url('/') ?>">
-                <i class="bi bi-tools text-primary"></i>
-                <span>Karigar</span>
+            <a class="navbar-brand py-1 d-flex align-items-center" href="<?= site_url('/') ?>">
+                <img src="<?= base_url('assets/images/karigar-logo.png') ?>" alt="Karigar - Find, Book, Get It Done" height="40" class="d-inline-block align-top">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#karigarNav" aria-controls="karigarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
