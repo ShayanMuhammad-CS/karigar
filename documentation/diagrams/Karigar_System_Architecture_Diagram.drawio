@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" version="24.7.17" type="device">
+  <diagram id="sysarch" name="Karigar System Architecture">
+    <mxGraphModel dx="1500" dy="1050" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="Karigar Local Services Platform — System Architecture (CodeIgniter 4 + MySQL 8.4)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="250" y="15" width="1000" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 1: Actors -->
+        <mxCell id="grp_actors" value="Users / Actors" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;dashed=1;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#334155;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="65" width="1420" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="act_customer" value="Customer&#10;(Browse, Post Jobs, Select Quotes,&#10;Book, Message, Review, Complain)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="90" y="100" width="330" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="act_provider" value="Service Provider&#10;(Manage Offerings, Match Jobs,&#10;Quote, Accept/Complete Bookings)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="585" y="100" width="330" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="act_admin" value="Administrator&#10;(Verify Providers, Manage Users &amp; Catalog,&#10;Moderate Complaints &amp; Reviews)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="100" width="330" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 2: Client / Browser Layer -->
+        <mxCell id="grp_client" value="Client / Browser Presentation Layer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#0284c7;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#0369a1;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="215" width="1420" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="cli_ui" value="HTML5, CSS3 &amp; Bootstrap 5.3 + Icons&#10;(Responsive Layouts, Admin Sidebar,&#10;Breadcrumbs, Modals, Karigar Brand CSS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="80" y="255" width="410" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cli_js" value="JavaScript &amp; jQuery 3.7&#10;(Dynamic Category-Service Filtering,&#10;Client-Side Photo Previews &amp; Modal Bindings)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="545" y="255" width="410" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cli_contact" value="Direct Contact Links&#10;(WhatsApp wa.me Inquiry &amp; tel: Call Actions&#10;via ContactLinks Helper)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="255" width="410" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 3: Application Layer (CodeIgniter 4 MVC) -->
+        <mxCell id="grp_app" value="Application Layer — CodeIgniter 4.7.7 MVC (PHP 8.2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#15803d;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="380" width="1420" height="340" as="geometry" />
+        </mxCell>
+
+        <mxCell id="app_security" value="Routing, Security Filters &amp; Sessions (app/Config/Routes.php, Filters.php)&#10;Global CSRF Protection | AuthFilter (Session + is_active check) | GuestFilter | RoleFilter (customer / provider / admin) | CI4 Session Management" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="80" y="420" width="1340" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="app_controllers" value="Controllers (app/Controllers/)&#10;• Public &amp; Auth: Home, AuthController, CatalogController, DashboardController&#10;• Customer: CustomerJobController, CustomerBookingController&#10;• Provider: ProviderProfileController, ProviderJobController, ProviderQuotationController, ProviderBookingController&#10;• Engagement &amp; Admin: BookingEngagementController, NotificationController, AdminDashboardController, AdminModerationController" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="495" width="760" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="app_views" value="Views, Libraries &amp; CLI&#10;• Layouts: main.php, admin.php&#10;• Partials: breadcrumbs.php, booking_engagement.php&#10;• Libraries: CatalogIcons, ContactLinks&#10;• Spark CLI: jobs:expire (7-day auto-expiry)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="880" y="495" width="540" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="app_models" value="Models &amp; Transactional Business Logic (app/Models/)&#10;UserModel | ProviderProfileModel | ProviderServiceModel | CategoryModel | ServiceModel | JobRequestModel | JobPhotoModel&#10;QuotationModel | BookingModel | MessageModel | NotificationModel | ReviewModel | ComplaintModel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontStyle=1;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="80" y="630" width="1340" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 4: Data & Storage Layer -->
+        <mxCell id="grp_data" value="Data &amp; File Storage Layer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#b45309;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="760" width="1420" height="245" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db_mysql" value="MySQL 8.4.9 Community Server (karigar — InnoDB, utf8mb4_unicode_ci, 13 Core Tables)&#10;&#10;• Accounts &amp; Catalog: users (with is_active), provider_profiles, provider_services, categories, services&#10;• Core Marketplace: job_requests (7-day expires_at), job_photos, quotations (1 per provider/job), bookings (1 active/job)&#10;• Engagement &amp; Moderation: messages, notifications, reviews (1 per booking, rating 1–5), complaints" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=18;fillColor=#fef3c7;strokeColor=#d97706;fontSize=12;align=left;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="80" y="800" width="890" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fs_uploads" value="Local File Storage (public/uploads/)&#10;&#10;• Job Request Photos: public/uploads/jobs/&#10;  (Max 3 per job, JPG/PNG/WebP &le; 2 MB)&#10;• Complaint Evidence: public/uploads/complaints/&#10;  (JPG/PNG/WebP &le; 2 MB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontSize=12;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="820" width="400" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="e_c_ui" value="HTTP / Browser" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#475569;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="act_customer" target="cli_ui">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p_js" value="HTTP / Browser" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#475569;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="act_provider" target="cli_js">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a_ct" value="HTTP / Admin Panel" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#475569;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="act_admin" target="cli_contact">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_cli_sec" value="HTTP Requests (GET, POST + CSRF Token, Multipart Uploads)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#0284c7;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cli_js" target="app_security">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_sec_ctrl" value="Authorized Dispatch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="app_security" target="app_controllers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ctrl_views" value="Render HTML" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#16a34a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="app_controllers" target="app_views">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ctrl_models" value="CRUD &amp; Transactions" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#16a34a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="app_controllers" target="app_models">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_mod_db" value="MySQLi (Prepared Queries &amp; Transactions)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#d97706;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="app_models" target="db_mysql">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ctrl_fs" value="Validated Image Save / Delete" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#d97706;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="app_models" target="fs_uploads">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
