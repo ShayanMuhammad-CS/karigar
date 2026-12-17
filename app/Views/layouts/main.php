@@ -3,6 +3,9 @@ $session    = session();
 $isLoggedIn = (bool) $session->get('isLoggedIn');
 $userRole   = (string) ($session->get('user_role') ?? '');
 $userName   = (string) ($session->get('user_name') ?? '');
+$unreadNotifCount = $isLoggedIn
+    ? (new \App\Models\NotificationModel())->getUnreadCount((int) $session->get('user_id'))
+    : 0;
 $dashUrl    = match ($userRole) {
     'admin'    => site_url('admin/dashboard'),
     'provider' => site_url('provider/dashboard'),
@@ -61,10 +64,30 @@ $dashUrl    = match ($userRole) {
                         <li class="nav-item">
                             <a class="nav-link" href="<?= site_url('provider/profile/edit') ?>"><i class="bi bi-sliders me-1"></i>My Offerings</a>
                         </li>
+                    <?php elseif ($isLoggedIn && $userRole === 'admin'): ?>
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= site_url('admin/complaints') ?>"><i class="bi bi-flag me-1"></i>Complaints</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= site_url('admin/reviews') ?>"><i class="bi bi-star me-1"></i>Moderate Reviews</a>
+                        </li>
                     <?php endif; ?>
                 </ul>
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
                     <?php if ($isLoggedIn): ?>
+                        <li class="nav-item">
+                            <a class="nav-link position-relative" href="<?= site_url('notifications') ?>" title="Notifications">
+                                <i class="bi bi-bell"></i>
+                                <?php if ($unreadNotifCount > 0): ?>
+                                    <span class="badge rounded-pill bg-danger ms-1"><?= $unreadNotifCount ?></span>
+                                <?php endif; ?>
+                            </a>
+                        </li>
+                        <?php if ($userRole !== 'admin'): ?>
+                            <li class="nav-item">
+                                <a class="nav-link" href="<?= site_url('complaints') ?>"><i class="bi bi-flag me-1"></i>Complaints</a>
+                            </li>
+                        <?php endif; ?>
                         <li class="nav-item">
                             <span class="navbar-text text-light small me-2">
                                 <?= esc($userName) ?>

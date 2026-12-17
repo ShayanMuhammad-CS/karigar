@@ -3,9 +3,13 @@
 namespace App\Controllers;
 
 use App\Models\BookingModel;
+use App\Models\ComplaintModel;
 use App\Models\JobRequestModel;
+use App\Models\MessageModel;
+use App\Models\NotificationModel;
 use App\Models\ProviderProfileModel;
 use App\Models\QuotationModel;
+use App\Models\ReviewModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\RedirectResponse;
 use Config\Database;
@@ -34,8 +38,11 @@ class ProviderBookingController extends BaseController
         $booking = $this->loadOwnedBooking($bookingId);
 
         return view('provider/bookings/show', [
-            'title'   => 'Booking #' . $bookingId . ' — Karigar',
-            'booking' => $booking,
+            'title'      => 'Booking #' . $bookingId . ' — Karigar',
+            'booking'    => $booking,
+            'messages'   => (new MessageModel())->getForBooking($bookingId),
+            'review'     => (new ReviewModel())->findByBookingId($bookingId),
+            'complaints' => (new ComplaintModel())->getForBooking($bookingId),
         ]);
     }
 
@@ -66,6 +73,12 @@ class ProviderBookingController extends BaseController
             return redirect()->to('/provider/bookings/' . $bookingId)
                 ->with('error', 'Could not accept booking. Please try again.');
         }
+
+        (new NotificationModel())->notify(
+            (int) $booking['customer_id'],
+            'Booking #' . $bookingId . ' Accepted',
+            $booking['provider_name'] . ' accepted your booking for "' . $booking['job_title'] . '".'
+        );
 
         return redirect()->to('/provider/bookings/' . $bookingId)
             ->with('success', 'Booking accepted! Competing quotations have been closed.');
@@ -101,6 +114,12 @@ class ProviderBookingController extends BaseController
                 ->with('error', 'Could not decline booking. Please try again.');
         }
 
+        (new NotificationModel())->notify(
+            (int) $booking['customer_id'],
+            'Booking #' . $bookingId . ' Declined',
+            $booking['provider_name'] . ' declined your booking for "' . $booking['job_title'] . '". You can select another quotation.'
+        );
+
         return redirect()->to('/provider/bookings/' . $bookingId)
             ->with('success', 'Booking declined. The customer can now select another valid quotation.');
     }
@@ -130,6 +149,12 @@ class ProviderBookingController extends BaseController
         }
 
         (new BookingModel())->update($bookingId, ['status' => 'completed']);
+
+        (new NotificationModel())->notify(
+            (int) $booking['customer_id'],
+            'Booking #' . $bookingId . ' Completed',
+            $booking['provider_name'] . ' marked "' . $booking['job_title'] . '" as completed. You can now leave a review.'
+        );
 
         return redirect()->to('/provider/bookings/' . $bookingId)
             ->with('success', 'Booking marked as Completed!');

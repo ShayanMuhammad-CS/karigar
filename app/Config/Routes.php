@@ -22,6 +22,12 @@ $routes->group('', ['filter' => 'guest'], static function (RouteCollection $rout
 $routes->group('', ['filter' => 'auth'], static function (RouteCollection $routes): void {
     $routes->post('logout', 'AuthController::logout');
     $routes->get('profile', 'DashboardController::profile');
+    $routes->get('notifications', 'NotificationController::index');
+    $routes->post('notifications/(:num)/read', 'NotificationController::markRead/$1');
+    $routes->post('notifications/read-all', 'NotificationController::markAllRead');
+    $routes->post('bookings/(:num)/messages', 'BookingEngagementController::sendMessage/$1');
+    $routes->get('complaints', 'BookingEngagementController::myComplaints');
+    $routes->post('bookings/(:num)/complaints', 'BookingEngagementController::submitComplaint/$1');
 });
 
 // Role-Protected Dashboard & Management Routes
@@ -37,6 +43,7 @@ $routes->post('customer/quotations/(:num)/select', 'CustomerBookingController::s
 $routes->get('customer/bookings', 'CustomerBookingController::index', ['filter' => ['auth', 'role:customer']]);
 $routes->get('customer/bookings/(:num)', 'CustomerBookingController::show/$1', ['filter' => ['auth', 'role:customer']]);
 $routes->post('customer/bookings/(:num)/cancel', 'CustomerBookingController::cancel/$1', ['filter' => ['auth', 'role:customer']]);
+$routes->post('customer/bookings/(:num)/review', 'BookingEngagementController::submitReview/$1', ['filter' => ['auth', 'role:customer']]);
 
 $routes->get('provider/dashboard', 'DashboardController::provider', ['filter' => ['auth', 'role:provider']]);
 $routes->get('provider/profile/edit', 'ProviderProfileController::edit', ['filter' => ['auth', 'role:provider']]);
@@ -55,3 +62,8 @@ $routes->post('provider/bookings/(:num)/start', 'ProviderBookingController::star
 $routes->post('provider/bookings/(:num)/complete', 'ProviderBookingController::complete/$1', ['filter' => ['auth', 'role:provider']]);
 
 $routes->get('admin/dashboard', 'DashboardController::admin', ['filter' => ['auth', 'role:admin']]);
+$routes->get('admin/complaints', 'AdminModerationController::complaints', ['filter' => ['auth', 'role:admin']]);
+$routes->get('admin/complaints/(:num)', 'AdminModerationController::complaintShow/$1', ['filter' => ['auth', 'role:admin']]);
+$routes->post('admin/complaints/(:num)/update', 'AdminModerationController::complaintUpdate/$1', ['filter' => ['auth', 'role:admin']]);
+$routes->get('admin/reviews', 'AdminModerationController::reviews', ['filter' => ['auth', 'role:admin']]);
+$routes->post('admin/reviews/(:num)/delete', 'AdminModerationController::reviewDelete/$1', ['filter' => ['auth', 'role:admin']]);

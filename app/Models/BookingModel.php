@@ -62,7 +62,7 @@ class BookingModel extends Model
                 . 'q.price, q.estimated_time, q.availability AS quotation_availability, q.description AS quotation_description, '
                 . 'cu.name AS customer_name, cu.email AS customer_email, cu.phone AS customer_phone, '
                 . 'pu.name AS provider_name, pu.email AS provider_email, pu.phone AS provider_phone, '
-                . 'pp.verification_status'
+                . 'pp.user_id AS provider_user_id, pp.verification_status'
             )
             ->join('job_requests jr', 'jr.id = b.job_request_id')
             ->join('services s', 's.id = jr.service_id')

@@ -39,6 +39,13 @@
                 <a href="<?= site_url('provider/profile/edit') ?>" class="btn btn-outline-secondary btn-sm"><i class="bi bi-sliders me-1"></i>Manage Offerings</a>
             </div>
         <?php endif; ?>
+        <?php if ($role === 'admin'): ?>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="<?= site_url('admin/complaints') ?>" class="btn btn-primary btn-sm"><i class="bi bi-flag me-1"></i>Review Complaints</a>
+                <a href="<?= site_url('admin/reviews') ?>" class="btn btn-outline-primary btn-sm"><i class="bi bi-star me-1"></i>Moderate Reviews</a>
+                <a href="<?= site_url('services') ?>" class="btn btn-outline-secondary btn-sm"><i class="bi bi-grid me-1"></i>View Catalog</a>
+            </div>
+        <?php endif; ?>
     </div>
 </div>
 <?= $this->endSection() ?>

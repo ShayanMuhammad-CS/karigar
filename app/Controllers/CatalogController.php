@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Models\CategoryModel;
 use App\Models\ProviderProfileModel;
 use App\Models\ProviderServiceModel;
+use App\Models\ReviewModel;
 use App\Models\ServiceModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
@@ -63,11 +64,13 @@ class CatalogController extends BaseController
         }
 
         $services = $providerServiceModel->getDetailedServicesForProvider($providerId);
+        $reviews  = (new ReviewModel())->getForProvider($providerId);
 
         return view('catalog/provider_detail', [
             'title'    => $provider['name'] . ' — Provider Profile | Karigar',
             'provider' => $provider,
             'services' => $services,
+            'reviews'  => $reviews,
         ]);
     }
 }

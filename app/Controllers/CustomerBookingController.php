@@ -3,8 +3,12 @@
 namespace App\Controllers;
 
 use App\Models\BookingModel;
+use App\Models\ComplaintModel;
 use App\Models\JobRequestModel;
+use App\Models\MessageModel;
+use App\Models\NotificationModel;
 use App\Models\QuotationModel;
+use App\Models\ReviewModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\RedirectResponse;
 use Config\Database;
@@ -33,8 +37,11 @@ class CustomerBookingController extends BaseController
         }
 
         return view('customer/bookings/show', [
-            'title'   => 'Booking #' . $bookingId . ' — Karigar',
-            'booking' => $booking,
+            'title'      => 'Booking #' . $bookingId . ' — Karigar',
+            'booking'    => $booking,
+            'messages'   => (new MessageModel())->getForBooking($bookingId),
+            'review'     => (new ReviewModel())->findByBookingId($bookingId),
+            'complaints' => (new ComplaintModel())->getForBooking($bookingId),
         ]);
     }
 
@@ -93,6 +100,15 @@ class CustomerBookingController extends BaseController
         if (! $db->transStatus()) {
             return redirect()->to('/customer/jobs/' . $jobId)
                 ->with('error', 'Could not create booking. Please try again.');
+        }
+
+        $providerRow = $db->table('provider_profiles')->select('user_id')->where('id', (int) $quotation['provider_id'])->get()->getRowArray();
+        if (is_array($providerRow)) {
+            (new NotificationModel())->notify(
+                (int) $providerRow['user_id'],
+                'Quotation Selected — Pending Booking',
+                'Your quotation for "' . $job['title'] . '" was selected. Please accept or decline Booking #' . $bookingId . '.'
+            );
         }
 
         return redirect()->to('/customer/bookings/' . $bookingId)

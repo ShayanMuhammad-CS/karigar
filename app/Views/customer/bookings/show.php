@@ -76,6 +76,51 @@ $badgeClass = $bookingBadges[$booking['status']] ?? 'bg-secondary';
     </div>
 </div>
 
+<!-- Review Section (only after completed booking) -->
+<?php if ($booking['status'] === 'completed'): ?>
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white fw-semibold">
+            <i class="bi bi-star-fill text-warning me-1"></i>Provider Review
+        </div>
+        <div class="card-body">
+            <?php if (is_array($review ?? null)): ?>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-warning">
+                        <?php for ($i = 1; $i <= 5; $i++): ?>
+                            <i class="bi <?= $i <= (int) $review['rating'] ? 'bi-star-fill' : 'bi-star' ?>"></i>
+                        <?php endfor; ?>
+                    </span>
+                    <span class="small text-muted">Submitted <?= esc(date('M d, Y', strtotime((string) $review['created_at']))) ?></span>
+                </div>
+                <p class="mb-0"><?= esc($review['comment'] ?? 'No written comment.') ?></p>
+            <?php else: ?>
+                <form action="<?= site_url('customer/bookings/' . (int) $booking['id'] . '/review') ?>" method="post">
+                    <?= csrf_field() ?>
+                    <div class="mb-3">
+                        <label for="rating" class="form-label">Rating (1–5) <span class="text-danger">*</span></label>
+                        <select class="form-select" id="rating" name="rating" required style="max-width: 220px;">
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Very Good</option>
+                            <option value="3">3 - Good</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="1">1 - Poor</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="review_comment" class="form-label">Review Comment (optional)</label>
+                        <textarea class="form-control" id="review_comment" name="comment" rows="3" placeholder="Share your experience with this service provider..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="bi bi-check-circle me-1"></i>Submit Review
+                    </button>
+                </form>
+            <?php endif; ?>
+        </div>
+    </div>
+<?php endif; ?>
+
+<?= $this->include('partials/booking_engagement') ?>
+
 <!-- Cancel Booking Modal -->
 <div class="modal fade" id="cancelBookingModal" tabindex="-1" aria-labelledby="cancelBookingModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">

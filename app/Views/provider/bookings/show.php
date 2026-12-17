@@ -100,6 +100,8 @@ $badgeClass = $bookingBadges[$booking['status']] ?? 'bg-secondary';
     </div>
 </div>
 
+<?= $this->include('partials/booking_engagement') ?>
+
 <!-- Decline Booking Confirmation Modal -->
 <div class="modal fade" id="declineBookingModal" tabindex="-1" aria-labelledby="declineBookingModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">

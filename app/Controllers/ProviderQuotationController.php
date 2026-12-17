@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\JobRequestModel;
+use App\Models\NotificationModel;
 use App\Models\ProviderProfileModel;
 use App\Models\ProviderServiceModel;
 use App\Models\QuotationModel;
@@ -71,6 +72,12 @@ class ProviderQuotationController extends BaseController
             'expires_at'     => date('Y-m-d H:i:s', strtotime('+7 days')),
             'status'         => 'pending',
         ]);
+
+        (new NotificationModel())->notify(
+            (int) $job['customer_id'],
+            'New Quotation Received',
+            session()->get('user_name') . ' submitted a quotation for "' . $job['title'] . '".'
+        );
 
         return redirect()->to('/provider/jobs/' . $jobRequestId)
             ->with('success', 'Your quotation has been submitted to the customer.');
