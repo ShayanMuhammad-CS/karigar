@@ -6,6 +6,7 @@ desktop.ini
 *.swo
 .vscode/
 .idea/
+*.iml
 
 # Environment & Secrets
 .env
@@ -17,6 +18,25 @@ desktop.ini
 logs/
 tmp/
 temp/
+php_errors.log
+
+# CodeIgniter 4 Writable & Build
+/writable/cache/*
+!/writable/cache/index.html
+/writable/logs/*
+!/writable/logs/index.html
+/writable/session/*
+!/writable/session/index.html
+/writable/uploads/*
+!/writable/uploads/index.html
+/writable/debugbar/*
+!/writable/debugbar/index.html
+/phpunit.xml
+/build/
+/api/
+
+# Composer / PHP
+vendor/
 
 # Node.js
 node_modules/
@@ -46,3 +66,6 @@ htmlcov/
 
 # Local Uploads / Media
 uploads/
+
+# Agent Scratchpad
+memory/
