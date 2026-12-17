@@ -69,7 +69,7 @@
           <mxGeometry x="80" y="800" width="890" height="180" as="geometry" />
         </mxCell>
 
-        <mxCell id="fs_uploads" value="Local File Storage (public/uploads/)&#10;&#10;• Job Request Photos: public/uploads/jobs/&#10;  (Max 3 per job, JPG/PNG/WebP &le; 2 MB)&#10;• Complaint Evidence: public/uploads/complaints/&#10;  (JPG/PNG/WebP &le; 2 MB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontSize=12;align=left;spacingLeft=14;" vertex="1" parent="1">
+        <mxCell id="fs_uploads" value="Local File Storage (public/uploads/)&#10;&#10;• Job Request Photos: public/uploads/jobs/&#10;  (Max 3 per job, JPG/PNG/WebP &lt;= 2 MB)&#10;• Complaint Evidence: public/uploads/complaints/&#10;  (JPG/PNG/WebP &lt;= 2 MB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontSize=12;align=left;spacingLeft=14;" vertex="1" parent="1">
           <mxGeometry x="1020" y="820" width="400" height="140" as="geometry" />
         </mxCell>
 
