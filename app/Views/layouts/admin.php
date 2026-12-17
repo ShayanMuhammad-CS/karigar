@@ -46,7 +46,7 @@ $navItems = [
     <!-- Desktop Sidebar -->
     <aside class="admin-sidebar bg-dark text-white d-none d-lg-flex flex-column p-3 flex-shrink-0">
         <a href="<?= site_url('admin/dashboard') ?>" class="d-flex align-items-center justify-content-center bg-white rounded p-2 mb-3 text-decoration-none">
-            <img src="<?= base_url('assets/images/karigar-logo.jpg') ?>" alt="Karigar Admin" height="38" class="img-fluid">
+            <img src="<?= base_url('assets/images/karigar-logo.png') ?>" alt="Karigar Admin" height="38" class="img-fluid">
         </a>
         <ul class="nav nav-pills flex-column gap-1 mb-auto">
             <?php foreach ($navItems as $item): ?>
@@ -76,7 +76,7 @@ $navItems = [
     <div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="adminOffcanvas" aria-labelledby="adminOffcanvasLabel">
         <div class="offcanvas-header">
             <a href="<?= site_url('admin/dashboard') ?>" class="bg-white rounded px-2 py-1 text-decoration-none">
-                <img src="<?= base_url('assets/images/karigar-logo.jpg') ?>" alt="Karigar Admin" height="32">
+                <img src="<?= base_url('assets/images/karigar-logo.png') ?>" alt="Karigar Admin" height="32">
             </a>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
