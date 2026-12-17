@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-17T00:00:00.000Z" agent="ChatGPT" version="24.7.17">
+  <diagram id="karigar-usecase" name="Karigar Use Case Diagram">
+    <mxGraphModel dx="1500" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="system" value="Karigar – Local Services Platform" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;strokeWidth=2;strokeColor=#475569;fillColor=none;verticalAlign=top;align=center;spacingTop=12;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="900" height="850" as="geometry"/>
+        </mxCell>
+        <mxCell id="customer" value="Customer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="270" width="90" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="provider" value="Service Provider" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="270" width="90" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="admin" value="Administrator" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="920" width="90" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_register" value="Register / Log in" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="360" y="100" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_browse" value="Browse categories and providers" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="360" y="190" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_post" value="Post / Manage Job Request" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="360" y="280" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_quotes" value="View and Compare Quotations" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="360" y="370" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_select" value="Select Quotation" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="360" y="460" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_booking" value="View / Cancel Booking" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="360" y="550" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_message" value="Message Provider" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="360" y="640" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_review" value="Submit Review / Complaint" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="360" y="730" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_register" value="Register / Manage Profile" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="850" y="100" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_services" value="Select Services and Areas" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="850" y="190" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_jobs" value="View Matching Job Requests" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="850" y="280" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_quote" value="Submit / Edit Quotation" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="850" y="370" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_booking" value="Accept / Decline Booking" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="850" y="460" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_work" value="Update Service Status" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="850" y="550" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_message" value="Message Customer" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="850" y="640" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_users" value="Manage Users and Providers" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="730" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_categories" value="Manage Categories and Services" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="560" y="810" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_complaints" value="Review Complaints and Reviews" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#3b82f6;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="850" y="730" width="290" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc1" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="customer" target="c_register">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc2" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="customer" target="c_browse">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc3" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="customer" target="c_post">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc4" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="customer" target="c_quotes">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc5" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="customer" target="c_select">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc6" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="customer" target="c_booking">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc7" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="customer" target="c_message">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc8" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="customer" target="c_review">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc9" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="provider" target="p_register">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc10" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="provider" target="p_services">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc11" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="provider" target="p_jobs">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc12" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="provider" target="p_quote">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc13" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="provider" target="p_booking">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc14" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="provider" target="p_work">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc15" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="provider" target="p_message">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc16" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="admin" target="a_users">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc17" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="admin" target="a_categories">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assoc18" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#64748b;strokeWidth=1.2;endArrow=none;startArrow=none;" edge="1" parent="1" source="admin" target="a_complaints">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
