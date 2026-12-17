@@ -24,7 +24,7 @@ $dashUrl    = match ($userRole) {
     <?= $this->renderSection('styles') ?>
 </head>
 <body class="d-flex flex-column min-vh-100">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
         <div class="container">
             <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="<?= site_url('/') ?>">
                 <i class="bi bi-tools text-primary"></i>
