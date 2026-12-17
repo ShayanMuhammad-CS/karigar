@@ -3,6 +3,8 @@
 namespace App\Controllers;
 
 use App\Models\ProviderProfileModel;
+use App\Models\ProviderServiceModel;
+use App\Models\ServiceModel;
 use App\Models\UserModel;
 use CodeIgniter\HTTP\RedirectResponse;
 use Config\Database;
@@ -49,8 +51,11 @@ class AuthController extends BaseController
 
     public function registerForm(): string
     {
+        $serviceModel = new ServiceModel();
+
         return view('auth/register', [
-            'title' => 'Register — Karigar',
+            'title'           => 'Register — Karigar',
+            'groupedServices' => $serviceModel->getGroupedByCategory(),
         ]);
     }
 
@@ -61,20 +66,51 @@ class AuthController extends BaseController
         $rules = [
             'name'             => 'required|min_length[2]|max_length[120]',
             'email'            => 'required|valid_email|max_length[191]|is_unique[users.email]',
-            'phone'            => 'permit_empty|max_length[30]',
+            'phone'            => [
+                'label'  => 'Phone Number',
+                'rules'  => 'required|min_length[7]|max_length[30]|regex_match[/^\+?[0-9\s\-()]{7,20}$/]',
+                'errors' => [
+                    'required'    => 'Phone number is required.',
+                    'regex_match' => 'Please enter a valid phone number (7–20 digits, optional +, spaces, or dashes).',
+                ],
+            ],
             'role'             => 'required|in_list[customer,provider]',
             'password'         => 'required|min_length[8]|max_length[255]',
             'password_confirm' => 'required|matches[password]',
         ];
 
+        $selectedServiceIds = [];
+
         if ($role === 'provider') {
             $rules['city']          = 'required|max_length[100]';
             $rules['service_areas'] = 'required|max_length[500]';
-            $rules['experience']    = 'permit_empty|is_natural|less_than_equal_to[60]';
+            $rules['experience']    = 'required|is_natural|less_than_equal_to[60]';
         }
 
         if (! $this->validate($rules)) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        }
+
+        if ($role === 'provider') {
+            $rawServiceIds = (array) $this->request->getPost('service_ids');
+            $selectedServiceIds = array_values(array_unique(array_filter(
+                array_map('intval', $rawServiceIds),
+                static fn (int $id): bool => $id > 0
+            )));
+
+            if ($selectedServiceIds === []) {
+                return redirect()->back()->withInput()->with('errors', [
+                    'service_ids' => 'Please select at least one service you offer.',
+                ]);
+            }
+
+            $serviceModel   = new ServiceModel();
+            $validCount     = $serviceModel->whereIn('id', $selectedServiceIds)->countAllResults();
+            if ($validCount !== count($selectedServiceIds)) {
+                return redirect()->back()->withInput()->with('errors', [
+                    'service_ids' => 'One or more selected services are invalid.',
+                ]);
+            }
         }
 
         $db = Database::connect();
@@ -84,7 +120,7 @@ class AuthController extends BaseController
         $userData  = [
             'name'     => trim((string) $this->request->getPost('name')),
             'email'    => strtolower(trim((string) $this->request->getPost('email'))),
-            'phone'    => trim((string) $this->request->getPost('phone')) ?: null,
+            'phone'    => trim((string) $this->request->getPost('phone')),
             'password' => password_hash((string) $this->request->getPost('password'), PASSWORD_DEFAULT),
             'role'     => $role,
         ];
@@ -93,13 +129,18 @@ class AuthController extends BaseController
 
         if ($role === 'provider') {
             $providerModel = new ProviderProfileModel();
-            $providerModel->insert([
+            $providerId    = (int) $providerModel->insert([
                 'user_id'             => $userId,
-                'experience'          => (int) ($this->request->getPost('experience') ?: 0),
+                'experience'          => (int) $this->request->getPost('experience'),
                 'city'                => trim((string) $this->request->getPost('city')),
                 'service_areas'       => trim((string) $this->request->getPost('service_areas')),
                 'verification_status' => 'pending',
-            ]);
+            ], true);
+
+            if ($providerId > 0) {
+                $providerServiceModel = new ProviderServiceModel();
+                $providerServiceModel->syncServicesForProvider($providerId, $selectedServiceIds);
+            }
         }
 
         $db->transComplete();

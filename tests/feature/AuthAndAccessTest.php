@@ -64,6 +64,10 @@ final class AuthAndAccessTest extends CIUnitTestCase
 
     public function testProviderRegistrationCreatesProfileAndRedirects(): void
     {
+        $services = $this->db->table('services')->select('id')->limit(2)->get()->getResultArray();
+        $serviceIds = array_map(static fn (array $row): int => (int) $row['id'], $services);
+        $this->assertCount(2, $serviceIds);
+
         $result = $this->post('register', [
             csrf_token()       => csrf_hash(),
             'role'             => 'provider',
@@ -75,17 +79,88 @@ final class AuthAndAccessTest extends CIUnitTestCase
             'city'             => 'Lahore',
             'service_areas'    => 'Gulberg, DHA',
             'experience'       => '5',
+            'service_ids'      => $serviceIds,
         ]);
 
         $result->assertRedirectTo('/provider/dashboard');
         $user = $this->db->table('users')->where('email', 'hamza.ali@karigar.local')->get()->getRowArray();
         $this->assertSame('provider', $user['role']);
+        $this->assertSame('+92-333-1231231', $user['phone']);
 
         $this->seeInDatabase('provider_profiles', [
             'user_id'             => $user['id'],
             'city'                => 'Lahore',
             'verification_status' => 'pending',
         ]);
+
+        $profile = $this->db->table('provider_profiles')->where('user_id', $user['id'])->get()->getRowArray();
+        foreach ($serviceIds as $sid) {
+            $this->seeInDatabase('provider_services', [
+                'provider_id' => $profile['id'],
+                'service_id'  => $sid,
+            ]);
+        }
+    }
+
+    public function testCustomerRegistrationRequiresValidPhoneNumber(): void
+    {
+        $missingPhone = $this->post('register', [
+            csrf_token()       => csrf_hash(),
+            'role'             => 'customer',
+            'name'             => 'No Phone User',
+            'email'            => 'nophone@karigar.local',
+            'phone'            => '',
+            'password'         => 'SecurePass123!',
+            'password_confirm' => 'SecurePass123!',
+        ]);
+        $missingPhone->assertRedirect();
+        $this->dontSeeInDatabase('users', ['email' => 'nophone@karigar.local']);
+
+        $invalidPhone = $this->post('register', [
+            csrf_token()       => csrf_hash(),
+            'role'             => 'customer',
+            'name'             => 'Bad Phone User',
+            'email'            => 'badphone@karigar.local',
+            'phone'            => 'abc-12',
+            'password'         => 'SecurePass123!',
+            'password_confirm' => 'SecurePass123!',
+        ]);
+        $invalidPhone->assertRedirect();
+        $this->dontSeeInDatabase('users', ['email' => 'badphone@karigar.local']);
+    }
+
+    public function testProviderRegistrationRequiresPhoneCityAndValidServices(): void
+    {
+        $missingServices = $this->post('register', [
+            csrf_token()       => csrf_hash(),
+            'role'             => 'provider',
+            'name'             => 'No Services Provider',
+            'email'            => 'noservices@karigar.local',
+            'phone'            => '+92-300-1112233',
+            'password'         => 'SecurePass123!',
+            'password_confirm' => 'SecurePass123!',
+            'city'             => 'Islamabad',
+            'service_areas'    => 'F-6, F-7',
+            'experience'       => '3',
+        ]);
+        $missingServices->assertRedirect();
+        $this->dontSeeInDatabase('users', ['email' => 'noservices@karigar.local']);
+
+        $invalidServices = $this->post('register', [
+            csrf_token()       => csrf_hash(),
+            'role'             => 'provider',
+            'name'             => 'Invalid Service Provider',
+            'email'            => 'invalidservice@karigar.local',
+            'phone'            => '+92-300-1112233',
+            'password'         => 'SecurePass123!',
+            'password_confirm' => 'SecurePass123!',
+            'city'             => 'Islamabad',
+            'service_areas'    => 'F-6, F-7',
+            'experience'       => '3',
+            'service_ids'      => [999999],
+        ]);
+        $invalidServices->assertRedirect();
+        $this->dontSeeInDatabase('users', ['email' => 'invalidservice@karigar.local']);
     }
 
     public function testPublicRegistrationRejectsAdminRole(): void
