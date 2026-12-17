@@ -71,3 +71,8 @@ uploads/
 
 # Agent Scratchpad
 memory/
+
+# Local Submission & Deployment Bundles
+Semester_Project/
+Semester_Project.zip
+deploy-bundle/
