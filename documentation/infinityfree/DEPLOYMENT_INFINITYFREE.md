@@ -29,20 +29,41 @@ composer install --no-dev --optimize-autoloader --no-interaction
 
 *(Remember to run `composer install` again locally afterward if you need PHPUnit dev dependencies back on your workstation.)*
 
-### Step 2: Export Database Schema & Initial Catalog SQL
-From your local MySQL `karigar` database, export the schema and initial `categories` / `services` (plus an admin user if desired) into a `.sql` file:
+### Step 2: Use the Clean Production SQL Export
+Use the pre-generated, sanitized SQL export at:
+`documentation/infinityfree/karigar_production_schema_and_catalog.sql`
 
-```powershell
-& "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqldump.exe" -h 127.0.0.1 -u root -p karigar --routines=0 --triggers=0 > karigar_export.sql
-```
+It contains:
+- All **13 core tables** (`users` with `is_active`, `provider_profiles`, `provider_services`, `categories`, `services`, `job_requests`, `job_photos`, `quotations`, `bookings`, `notifications`, `messages`, `reviews` with `CHECK (rating BETWEEN 1 AND 5)`, `complaints`), foreign keys, unique constraints, and indexes.
+- Initial **6 categories** and **15 services** from `CategoriesAndServicesSeeder`.
+- **Zero** local users, passwords, sessions, messages, bookings, complaints, or demo records.
 
-*(If importing only schema + catalog, export `--no-data` for all tables plus `--no-create-info` for `categories` and `services`, then register/insert your production Admin user.)*
-
-### Step 3: Create MySQL Database in VistaPanel
+### Step 3: Create MySQL Database & Import SQL in VistaPanel
 1. Log in to **InfinityFree VistaPanel** → **MySQL Databases**.
 2. Create a database (e.g. `if0_XXXXXXXX_karigar`).
 3. Note the **MySQL Hostname** (`sqlXXX.infinityfree.com`), **Database Name**, **Username**, and **Password**.
-4. Open **phpMyAdmin** from VistaPanel and import your `.sql` file.
+4. Open **phpMyAdmin** from VistaPanel, select the new database, and import `documentation/infinityfree/karigar_production_schema_and_catalog.sql`.
+
+### Step 3b: Securely Create the First Production Administrator Account
+Do **not** hardcode an admin password in `.sql` files. After importing the schema and deploying the app, use either of these secure methods:
+
+- **Option A (Recommended — Local Bcrypt Hash + phpMyAdmin `INSERT`)**:
+  1. Generate a password hash locally in your terminal (never stored in Git):
+     ```powershell
+     php -r "echo password_hash(readline('Admin Password: '), PASSWORD_DEFAULT) . PHP_EOL;"
+     ```
+  2. In VistaPanel **phpMyAdmin** → **SQL** tab, run:
+     ```sql
+     INSERT INTO users (name, email, phone, password, role, is_active, created_at)
+     VALUES ('Platform Admin', 'admin@yourdomain.example', NULL, '<PASTE_BCRYPT_HASH_HERE>', 'admin', 1, NOW());
+     ```
+
+- **Option B (Register + Promote via phpMyAdmin)**:
+  1. Register a normal customer account on your live `/register` page using your admin email and a strong password.
+  2. In VistaPanel **phpMyAdmin** → **SQL** tab, promote that account:
+     ```sql
+     UPDATE users SET role = 'admin' WHERE email = 'admin@yourdomain.example';
+     ```
 
 ### Step 4: Configure `.env` & `root.htaccess`
 1. Copy `documentation/infinityfree/.env.infinityfree.example` to `.env` for upload and fill in your VistaPanel MySQL credentials, `app.baseURL`, and a generated `encryption.key`.
