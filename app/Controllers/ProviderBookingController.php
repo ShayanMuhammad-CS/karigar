@@ -135,6 +135,12 @@ class ProviderBookingController extends BaseController
 
         (new BookingModel())->update($bookingId, ['status' => 'in_progress']);
 
+        (new NotificationModel())->notify(
+            (int) $booking['customer_id'],
+            'Booking #' . $bookingId . ' In Progress',
+            $booking['provider_name'] . ' started work on "' . $booking['job_title'] . '".'
+        );
+
         return redirect()->to('/provider/bookings/' . $bookingId)
             ->with('success', 'Booking marked as In Progress.');
     }

@@ -11,14 +11,13 @@ class RoleFilter implements FilterInterface
 {
     public function before(RequestInterface $request, $arguments = null)
     {
-        $session = session();
-
-        if (! $session->get('isLoggedIn')) {
-            return redirect()->to('/login')->with('error', 'Please log in to continue.');
+        $authCheck = (new AuthFilter())->before($request);
+        if ($authCheck !== null) {
+            return $authCheck;
         }
 
         $allowedRoles = is_array($arguments) ? $arguments : [];
-        $userRole     = (string) $session->get('user_role');
+        $userRole     = (string) session()->get('user_role');
 
         if ($allowedRoles !== [] && ! in_array($userRole, $allowedRoles, true)) {
             return Services::response()

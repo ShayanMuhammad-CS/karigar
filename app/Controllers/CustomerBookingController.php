@@ -164,6 +164,15 @@ class CustomerBookingController extends BaseController
                 ->with('error', 'Failed to cancel booking. Please try again.');
         }
 
+        $providerRow = $db->table('provider_profiles')->select('user_id')->where('id', (int) $booking['provider_id'])->get()->getRowArray();
+        if (is_array($providerRow)) {
+            (new NotificationModel())->notify(
+                (int) $providerRow['user_id'],
+                'Booking #' . $bookingId . ' Cancelled',
+                'Customer cancelled Booking #' . $bookingId . '. Reason: ' . $reason
+            );
+        }
+
         return redirect()->to('/customer/bookings/' . $bookingId)
             ->with('success', 'Booking cancelled.');
     }
