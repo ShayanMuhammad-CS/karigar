@@ -17,6 +17,7 @@
             <div class="d-flex flex-wrap gap-2">
                 <a href="<?= site_url('customer/jobs/create') ?>" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle me-1"></i>Post a Job Request</a>
                 <a href="<?= site_url('customer/jobs') ?>" class="btn btn-outline-primary btn-sm"><i class="bi bi-briefcase me-1"></i>My Job Requests</a>
+                <a href="<?= site_url('customer/bookings') ?>" class="btn btn-outline-primary btn-sm"><i class="bi bi-calendar-check me-1"></i>My Bookings</a>
                 <a href="<?= site_url('services') ?>" class="btn btn-outline-secondary btn-sm"><i class="bi bi-grid me-1"></i>Browse Services</a>
                 <a href="<?= site_url('providers') ?>" class="btn btn-outline-secondary btn-sm"><i class="bi bi-search me-1"></i>Find Providers</a>
             </div>
@@ -32,9 +33,10 @@
                 <span class="badge bg-secondary text-uppercase"><?= esc($providerProfile['verification_status']) ?></span>
             </div>
             <div class="d-flex flex-wrap gap-2">
-                <a href="<?= site_url('provider/jobs') ?>" class="btn btn-primary btn-sm"><i class="bi bi-card-checklist me-1"></i>View Matching Job Requests</a>
-                <a href="<?= site_url('provider/profile/edit') ?>" class="btn btn-outline-primary btn-sm"><i class="bi bi-sliders me-1"></i>Manage Profile, Areas &amp; Services</a>
-                <a href="<?= site_url('providers/' . (int) $providerProfile['id']) ?>" class="btn btn-outline-secondary btn-sm"><i class="bi bi-person-badge me-1"></i>View Public Profile</a>
+                <a href="<?= site_url('provider/jobs') ?>" class="btn btn-primary btn-sm"><i class="bi bi-card-checklist me-1"></i>Matching Job Requests</a>
+                <a href="<?= site_url('provider/quotations') ?>" class="btn btn-outline-primary btn-sm"><i class="bi bi-file-earmark-text me-1"></i>My Quotations</a>
+                <a href="<?= site_url('provider/bookings') ?>" class="btn btn-outline-primary btn-sm"><i class="bi bi-calendar-check me-1"></i>My Bookings</a>
+                <a href="<?= site_url('provider/profile/edit') ?>" class="btn btn-outline-secondary btn-sm"><i class="bi bi-sliders me-1"></i>Manage Offerings</a>
             </div>
         <?php endif; ?>
     </div>

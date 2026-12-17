@@ -2,9 +2,11 @@
 
 namespace App\Controllers;
 
+use App\Models\BookingModel;
 use App\Models\CategoryModel;
 use App\Models\JobPhotoModel;
 use App\Models\JobRequestModel;
+use App\Models\QuotationModel;
 use App\Models\ServiceModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\Files\UploadedFile;
@@ -92,12 +94,19 @@ class CustomerJobController extends BaseController
             throw PageNotFoundException::forPageNotFound('Job request not found.');
         }
 
-        $photos = (new JobPhotoModel())->getForJob($id);
+        $photos     = (new JobPhotoModel())->getForJob($id);
+        $quotations = (new QuotationModel())->getForJobRequest($id);
+        $activeBooking = (new BookingModel())
+            ->where('job_request_id', $id)
+            ->whereIn('status', BookingModel::ACTIVE_STATUSES)
+            ->first();
 
         return view('customer/jobs/show', [
-            'title'  => $job['title'] . ' — Karigar',
-            'job'    => $job,
-            'photos' => $photos,
+            'title'         => $job['title'] . ' — Karigar',
+            'job'           => $job,
+            'photos'        => $photos,
+            'quotations'    => $quotations,
+            'activeBooking' => $activeBooking,
         ]);
     }
 

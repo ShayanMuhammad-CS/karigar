@@ -6,6 +6,7 @@ use App\Models\JobPhotoModel;
 use App\Models\JobRequestModel;
 use App\Models\ProviderProfileModel;
 use App\Models\ProviderServiceModel;
+use App\Models\QuotationModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\RedirectResponse;
 
@@ -70,10 +71,13 @@ class ProviderJobController extends BaseController
                 ->with('error', 'This job request is no longer open or does not match your registered services and service areas.');
         }
 
+        $existingQuotation = (new QuotationModel())->findByJobAndProvider($id, (int) $profile['id']);
+
         return view('provider/jobs/show', [
-            'title'  => $job['title'] . ' — Karigar',
-            'job'    => $job,
-            'photos' => (new JobPhotoModel())->getForJob($id),
+            'title'             => $job['title'] . ' — Karigar',
+            'job'               => $job,
+            'photos'            => (new JobPhotoModel())->getForJob($id),
+            'existingQuotation' => $existingQuotation,
         ]);
     }
 }

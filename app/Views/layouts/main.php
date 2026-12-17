@@ -40,7 +40,10 @@ $dashUrl    = match ($userRole) {
                     </li>
                     <?php if ($isLoggedIn && $userRole === 'customer'): ?>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= site_url('customer/jobs') ?>"><i class="bi bi-briefcase me-1"></i>My Job Requests</a>
+                            <a class="nav-link" href="<?= site_url('customer/jobs') ?>"><i class="bi bi-briefcase me-1"></i>My Jobs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= site_url('customer/bookings') ?>"><i class="bi bi-calendar-check me-1"></i>My Bookings</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="<?= site_url('customer/jobs/create') ?>"><i class="bi bi-plus-circle me-1"></i>Post a Job</a>
@@ -48,6 +51,12 @@ $dashUrl    = match ($userRole) {
                     <?php elseif ($isLoggedIn && $userRole === 'provider'): ?>
                         <li class="nav-item">
                             <a class="nav-link" href="<?= site_url('provider/jobs') ?>"><i class="bi bi-card-checklist me-1"></i>Matching Jobs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= site_url('provider/quotations') ?>"><i class="bi bi-file-earmark-text me-1"></i>My Quotes</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= site_url('provider/bookings') ?>"><i class="bi bi-calendar-check me-1"></i>Bookings</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="<?= site_url('provider/profile/edit') ?>"><i class="bi bi-sliders me-1"></i>My Offerings</a>
