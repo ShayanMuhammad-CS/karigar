@@ -117,6 +117,7 @@ $dashUrl     = match ($userRole) {
     </nav>
 
     <main class="container py-4">
+        <?= $this->include('partials/breadcrumbs') ?>
         <?php if ($session->getFlashdata('success')): ?>
             <div class="alert alert-success alert-dismissible fade show" role="alert">
                 <?= esc($session->getFlashdata('success')) ?>
