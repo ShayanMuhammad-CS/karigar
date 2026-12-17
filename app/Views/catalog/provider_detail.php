@@ -1,27 +1,33 @@
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('content') ?>
-<div class="mb-3">
-    <a href="<?= site_url('providers') ?>" class="btn btn-sm btn-outline-secondary">&larr; Back to Providers</a>
-</div>
+<?php
+use App\Libraries\ContactLinks;
 
-<div class="card shadow-sm border-0 mb-4">
+$telHref      = ContactLinks::telHref($provider['phone'] ?? null);
+$whatsappHref = ContactLinks::whatsappHref(
+    $provider['phone'] ?? null,
+    'Assalam-o-Alaikum ' . ($provider['name'] ?? '') . ', I found your profile on Karigar and would like to inquire about a service.'
+);
+$bookUrl = site_url('customer/jobs/create?city=' . urlencode((string) ($provider['city'] ?? '')));
+?>
+<div class="card shadow-sm border mb-4">
     <div class="card-body p-4">
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
             <div>
                 <h1 class="h3 mb-1"><?= esc($provider['name']) ?></h1>
                 <p class="text-muted mb-0">
-                    <?= esc($provider['city']) ?> &middot; <?= (int) $provider['experience'] ?> years experience
+                    <i class="bi bi-geo-alt me-1"></i><?= esc($provider['city']) ?> &middot; <?= (int) $provider['experience'] ?> years experience
                 </p>
             </div>
             <div class="text-end">
                 <?php $status = (string) $provider['verification_status']; ?>
                 <span class="badge <?= $status === 'verified' ? 'bg-success' : ($status === 'rejected' ? 'bg-danger' : 'bg-warning text-dark') ?> text-uppercase">
-                    <?= esc($status) ?>
+                    <i class="bi <?= $status === 'verified' ? 'bi-patch-check-fill' : 'bi-clock' ?> me-1"></i><?= esc($status) ?>
                 </span>
                 <div class="small text-muted mt-1">
                     <?php if ((int) $provider['review_count'] > 0): ?>
-                        Rating: <strong><?= esc($provider['avg_rating']) ?>/5</strong> (<?= (int) $provider['review_count'] ?> reviews)
+                        <i class="bi bi-star-fill text-warning me-1"></i><strong><?= esc($provider['avg_rating']) ?>/5</strong> (<?= (int) $provider['review_count'] ?> reviews)
                     <?php else: ?>
                         No reviews yet
                     <?php endif; ?>
@@ -30,6 +36,22 @@
         </div>
 
         <p class="mb-3"><?= esc($provider['description'] ?? 'No description provided.') ?></p>
+
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            <a href="<?= $bookUrl ?>" class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1">
+                <i class="bi bi-calendar-plus"></i><span>Book / Request Quote</span>
+            </a>
+            <?php if ($whatsappHref !== null): ?>
+                <a href="<?= esc($whatsappHref) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-whatsapp"></i><span>WhatsApp</span>
+                </a>
+            <?php endif; ?>
+            <?php if ($telHref !== null): ?>
+                <a href="<?= esc($telHref) ?>" class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-telephone"></i><span>Call <?= esc($provider['phone']) ?></span>
+                </a>
+            <?php endif; ?>
+        </div>
 
         <div class="row g-3">
             <div class="col-md-6">

@@ -1,6 +1,7 @@
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('content') ?>
+<?php use App\Libraries\ContactLinks; ?>
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
     <div>
         <h1 class="h3 mb-1">Find Service Providers</h1>
@@ -113,15 +114,31 @@
                             </div>
                         <?php endif; ?>
 
-                        <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top">
+                        <div class="mt-auto d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top">
                             <span class="small text-muted">
                                 <?php if ((int) $provider['review_count'] > 0): ?>
-                                    Rating: <strong><?= esc($provider['avg_rating']) ?>/5</strong> (<?= (int) $provider['review_count'] ?>)
+                                    <i class="bi bi-star-fill text-warning me-1"></i><strong><?= esc($provider['avg_rating']) ?>/5</strong> (<?= (int) $provider['review_count'] ?>)
                                 <?php else: ?>
                                     No reviews yet
                                 <?php endif; ?>
                             </span>
-                            <a href="<?= site_url('providers/' . (int) $provider['id']) ?>" class="btn btn-sm btn-primary">View Profile</a>
+                            <div class="d-flex align-items-center gap-1">
+                                <?php
+                                $waHref  = ContactLinks::whatsappHref($provider['phone'] ?? null, 'Assalam-o-Alaikum, I found your profile on Karigar.');
+                                $telHref = ContactLinks::telHref($provider['phone'] ?? null);
+                                ?>
+                                <?php if ($waHref !== null): ?>
+                                    <a href="<?= esc($waHref) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-success" title="WhatsApp <?= esc($provider['phone']) ?>">
+                                        <i class="bi bi-whatsapp"></i>
+                                    </a>
+                                <?php endif; ?>
+                                <?php if ($telHref !== null): ?>
+                                    <a href="<?= esc($telHref) ?>" class="btn btn-sm btn-outline-secondary" title="Call <?= esc($provider['phone']) ?>">
+                                        <i class="bi bi-telephone"></i>
+                                    </a>
+                                <?php endif; ?>
+                                <a href="<?= site_url('providers/' . (int) $provider['id']) ?>" class="btn btn-sm btn-primary">View Profile</a>
+                            </div>
                         </div>
                     </div>
                 </div>

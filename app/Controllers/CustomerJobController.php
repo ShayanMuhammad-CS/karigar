@@ -32,10 +32,16 @@ class CustomerJobController extends BaseController
 
     public function create(): string
     {
+        $prefillCity    = trim((string) ($this->request->getGet('city') ?? ''));
+        $prefillService = (int) ($this->request->getGet('service_id') ?? 0);
+
         return view('customer/jobs/form', [
             'title'      => 'Post a Job Request — Karigar',
             'isEdit'     => false,
-            'job'        => null,
+            'job'        => ($prefillCity !== '' || $prefillService > 0) ? [
+                'city'       => $prefillCity,
+                'service_id' => $prefillService,
+            ] : null,
             'photos'     => [],
             'categories' => (new CategoryModel())->orderBy('name', 'ASC')->findAll(),
             'services'   => (new ServiceModel())->getWithCategory(),
