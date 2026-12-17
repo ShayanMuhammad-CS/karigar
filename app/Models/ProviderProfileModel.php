@@ -34,4 +34,98 @@ class ProviderProfileModel extends Model
 
         return is_array($profile) ? $profile : null;
     }
+
+    public function searchProviders(array $filters = []): array
+    {
+        $builder = $this->db->table('provider_profiles pp')
+            ->select(
+                'pp.*, u.name, u.email, u.phone, u.profile_photo, '
+                . 'COALESCE(ROUND(AVG(r.rating), 1), 0) AS avg_rating, '
+                . 'COUNT(DISTINCT r.id) AS review_count, '
+                . 'GROUP_CONCAT(DISTINCT s.name ORDER BY s.name SEPARATOR ", ") AS offered_services'
+            )
+            ->join('users u', 'u.id = pp.user_id')
+            ->join('provider_services ps', 'ps.provider_id = pp.id', 'left')
+            ->join('services s', 's.id = ps.service_id', 'left')
+            ->join('reviews r', 'r.provider_id = pp.id', 'left')
+            ->where('u.role', 'provider')
+            ->groupBy('pp.id')
+            ->orderBy("FIELD(pp.verification_status, 'verified', 'pending', 'rejected')", '', false)
+            ->orderBy('avg_rating', 'DESC')
+            ->orderBy('pp.experience', 'DESC');
+
+        $categoryId = (int) ($filters['category_id'] ?? 0);
+        if ($categoryId > 0) {
+            $builder->where(
+                'EXISTS (SELECT 1 FROM provider_services ps2 INNER JOIN services s2 ON s2.id = ps2.service_id WHERE ps2.provider_id = pp.id AND s2.category_id = ' . $categoryId . ')',
+                null,
+                false
+            );
+        }
+
+        $serviceId = (int) ($filters['service_id'] ?? 0);
+        if ($serviceId > 0) {
+            $builder->where(
+                'EXISTS (SELECT 1 FROM provider_services ps3 WHERE ps3.provider_id = pp.id AND ps3.service_id = ' . $serviceId . ')',
+                null,
+                false
+            );
+        }
+
+        $city = trim((string) ($filters['city'] ?? ''));
+        if ($city !== '') {
+            $builder->like('pp.city', $city);
+        }
+
+        $area = trim((string) ($filters['area'] ?? ''));
+        if ($area !== '') {
+            $builder->like('pp.service_areas', $area);
+        }
+
+        $query = trim((string) ($filters['q'] ?? ''));
+        if ($query !== '') {
+            $builder->groupStart()
+                ->like('u.name', $query)
+                ->orLike('pp.description', $query)
+                ->orLike('pp.service_areas', $query)
+                ->groupEnd();
+        }
+
+        if (! empty($filters['verified_only'])) {
+            $builder->where('pp.verification_status', 'verified');
+        }
+
+        return $builder->get()->getResultArray();
+    }
+
+    public function getProviderDetail(int $providerId): ?array
+    {
+        $row = $this->db->table('provider_profiles pp')
+            ->select(
+                'pp.*, u.name, u.email, u.phone, u.profile_photo, u.created_at AS member_since, '
+                . 'COALESCE(ROUND(AVG(r.rating), 1), 0) AS avg_rating, '
+                . 'COUNT(DISTINCT r.id) AS review_count'
+            )
+            ->join('users u', 'u.id = pp.user_id')
+            ->join('reviews r', 'r.provider_id = pp.id', 'left')
+            ->where('pp.id', $providerId)
+            ->where('u.role', 'provider')
+            ->groupBy('pp.id')
+            ->get()
+            ->getRowArray();
+
+        return is_array($row) ? $row : null;
+    }
+
+    public function getDistinctCities(): array
+    {
+        $rows = $this->db->table('provider_profiles')
+            ->select('city')
+            ->distinct()
+            ->orderBy('city', 'ASC')
+            ->get()
+            ->getResultArray();
+
+        return array_values(array_filter(array_column($rows, 'city')));
+    }
 }
