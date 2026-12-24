@@ -1,6 +1,6 @@
 # Karigar — Production Deployment Guide
 
-This guide covers deploying **Karigar** (CodeIgniter `4.7.7`, PHP `8.2+`, MySQL `8.0+` / `8.4`, Bootstrap 5 + jQuery) to a production Apache or Nginx server.
+This guide covers deploying **Karigar** (CodeIgniter `4.7.x`, PHP `8.2+`, MySQL `8.0+` / `8.4`, Bootstrap 5 + jQuery) to a production Apache or Nginx server, including **fresh installation** and **upgrading an existing 13-table database** to the current **16-table** tagging and advanced search schema.
 
 ---
 
@@ -16,7 +16,7 @@ This guide covers deploying **Karigar** (CodeIgniter `4.7.7`, PHP `8.2+`, MySQL 
 
 ---
 
-## 2. Database Setup (MySQL 8)
+## 2. Fresh Installation — Database Setup (MySQL 8)
 
 Create the production database and a dedicated least-privilege application user (do **not** use `root` in production):
 
@@ -33,7 +33,7 @@ FLUSH PRIVILEGES;
 
 ---
 
-## 3. Application Setup & Production `.env`
+## 3. Fresh Installation — Application Setup & Production `.env`
 
 ```bash
 git clone https://github.com/ShayanMuhammad-CS/karigar.git /var/www/karigar
@@ -50,25 +50,80 @@ Edit `.env` to set `app.baseURL`, `database.default.password`, and then generate
 php spark key:generate
 ```
 
-### Run Migrations & Seed Initial Catalog
-
-Run all 7 schema migrations:
+### Run All 8 Migrations (Creates All 16 Tables)
 
 ```bash
 php spark migrate --all
 ```
 
-Seed the initial service categories and services (avoid running `UsersAndProvidersSeeder` / `MarketplaceSampleSeeder` in production unless demo data is desired):
+This creates:
+- **13 core marketplace tables:** `users` (with `is_active`), `provider_profiles`, `provider_services` (with `starting_price`), `categories`, `services` (with unique `slug`), `job_requests`, `job_photos`, `quotations`, `bookings`, `notifications`, `messages`, `reviews` (with `CHECK (rating BETWEEN 1 AND 5)`), and `complaints`.
+- **3 tagging & search tables:** `tags`, `provider_tags`, and `service_tags`.
+
+### Seed Initial Catalog & Approved Tags
+
+Run the catalog seeders in order (avoid running `UsersAndProvidersSeeder` / `MarketplaceSampleSeeder` in production unless demo data is explicitly desired):
 
 ```bash
 php spark db:seed CategoriesAndServicesSeeder
+php spark db:seed TagsSeeder
 ```
+
+- `CategoriesAndServicesSeeder` inserts **6 categories** and **15 services** (idempotent: skips if `categories` is non-empty).
+- `TagsSeeder` backfills any missing `services.slug` values, inserts **24 approved tags**, links **55 `service_tags`** records, and recalculates `usage_count`. It safely skips demo provider tag attachments and the demo pending tag suggestion when seeded demo user emails are not present.
 
 Create your production Administrator account securely via `php spark` / MySQL or a one-time CLI script using `password_hash(..., PASSWORD_DEFAULT)` with `role = 'admin'` and `is_active = 1`.
 
 ---
 
-## 4. Writable Directories & Upload Storage
+## 4. Upgrading an Existing 13-Table Production Database
+
+If your server is already running the earlier **7-migration / 13-table** release, follow this non-destructive upgrade path (existing users, providers, jobs, quotations, bookings, messages, reviews, and complaints are preserved):
+
+### Step 1: Back Up the Database & Uploads
+
+```bash
+mysqldump -u karigar_app -p --single-transaction --routines --triggers karigar > /var/backups/karigar-pre-tags-$(date +%F).sql
+tar -czf /var/backups/karigar-uploads-$(date +%F).tar.gz -C /var/www/karigar public/uploads
+```
+
+### Step 2: Pull Latest Code & Dependencies
+
+```bash
+cd /var/www/karigar
+git pull origin main
+composer install --no-dev --optimize-autoloader --no-interaction
+```
+
+### Step 3: Run Pending Migration(s)
+
+```bash
+php spark migrate --status
+php spark migrate --all
+```
+
+Migration `2026-12-24-000001_CreateTagsAndSearchEnhancements` will:
+1. Create `tags`, `provider_tags`, and `service_tags` with foreign keys and indexes.
+2. Add `services.slug` (`VARCHAR(140)`), backfill unique slugs for all existing services, and create `UNIQUE INDEX uq_services_slug`.
+3. Add nullable `provider_services.starting_price` (`DECIMAL(10,2)`).
+
+### Step 4: Seed Approved Catalog Tags (Idempotent)
+
+```bash
+php spark db:seed TagsSeeder
+```
+
+Existing categories, services, and user records are **not** overwritten. `TagsSeeder` only inserts missing tags/links and recalculates `usage_count`.
+
+### Step 5: Clear & Rebuild Caches
+
+```bash
+php spark optimize
+```
+
+---
+
+## 5. Writable Directories & Upload Storage
 
 Ensure PHP/web server user (`www-data` on Debian/Ubuntu) owns and can write to `writable/` and `public/uploads/`:
 
@@ -82,7 +137,7 @@ chmod -R 775 writable public/uploads
 
 ---
 
-## 5. Web Server Configuration
+## 6. Web Server Configuration
 
 ### Option A: Apache (`mod_rewrite`)
 `public/.htaccess` is already included. Configure your VirtualHost to point `DocumentRoot` to `/var/www/karigar/public` with `AllowOverride All`:
@@ -128,7 +183,7 @@ server {
 
 ---
 
-## 6. Scheduled 7-Day Expiration (`cron`)
+## 7. Scheduled 7-Day Expiration (`cron`)
 
 Add an hourly cron job to expire overdue job requests and quotations:
 
@@ -140,11 +195,22 @@ Add an hourly cron job to expire overdue job requests and quotations:
 
 ---
 
-## 7. Production Security & Optimization Checklist
+## 8. Post-Deployment Smoke Checks
+
+- Verify `GET /` loads the homepage with search bar, popular tag chips, and categories.
+- Verify `GET /search`, `GET /search/suggest?q=ac`, and `GET /sitemap.xml` return HTTP `200` (with valid JSON/XML).
+- Verify `GET /services/leak-and-pipe-repair` resolves via SEO slug and renders JSON-LD structured data.
+- Verify `/admin/tags` is accessible only to authenticated `admin` accounts and lists the tag approval queue.
+- Verify `/login` and `/register` work with CSRF protection enabled.
+
+---
+
+## 9. Production Security & Optimization Checklist
 
 - [ ] `CI_ENVIRONMENT = production` in `.env` (`display_errors = 0`, `CI_DEBUG = false`, debug toolbar disabled)
 - [ ] `app.forceGlobalSecureRequests = true`, `cookie.secure = true`, `cookie.httponly = true`
 - [ ] `encryption.key` generated via `php spark key:generate`
 - [ ] `composer install --no-dev --optimize-autoloader` executed
+- [ ] All **8 migrations** applied (`php spark migrate --status`)
 - [ ] `php spark optimize` executed after final `.env` / config changes
 - [ ] Daily automated `mysqldump` backup configured for `karigar` + `public/uploads/`
