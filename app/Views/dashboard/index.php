@@ -32,11 +32,26 @@
                 Verification Status:
                 <span class="badge bg-secondary text-uppercase"><?= esc($providerProfile['verification_status']) ?></span>
             </div>
+            <?php if (! empty($providerTags)): ?>
+                <div class="mb-3 d-flex flex-wrap align-items-center gap-1">
+                    <span class="small text-muted fw-semibold me-1"><i class="bi bi-tags text-primary me-1"></i>Your Tags:</span>
+                    <?php foreach ($providerTags as $pt): ?>
+                        <a href="<?= site_url('search?tag=' . urlencode((string) $pt['slug'])) ?>" class="tag-chip tag-chip-sm">#<?= esc($pt['name']) ?></a>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+            <?php if (($pendingSuggestionsCount ?? 0) > 0): ?>
+                <div class="small text-muted mb-3">
+                    <i class="bi bi-hourglass-split text-warning me-1"></i>
+                    You have <strong><?= (int) $pendingSuggestionsCount ?></strong> tag suggestion<?= (int) $pendingSuggestionsCount === 1 ? '' : 's' ?> awaiting admin approval.
+                    <a href="<?= site_url('provider/profile/edit#suggest-tag') ?>" class="text-decoration-none">View status</a>
+                </div>
+            <?php endif; ?>
             <div class="d-flex flex-wrap gap-2">
                 <a href="<?= site_url('provider/jobs') ?>" class="btn btn-primary btn-sm"><i class="bi bi-card-checklist me-1"></i>Matching Job Requests</a>
                 <a href="<?= site_url('provider/quotations') ?>" class="btn btn-outline-primary btn-sm"><i class="bi bi-file-earmark-text me-1"></i>My Quotations</a>
                 <a href="<?= site_url('provider/bookings') ?>" class="btn btn-outline-primary btn-sm"><i class="bi bi-calendar-check me-1"></i>My Bookings</a>
-                <a href="<?= site_url('provider/profile/edit') ?>" class="btn btn-outline-secondary btn-sm"><i class="bi bi-sliders me-1"></i>Manage Offerings</a>
+                <a href="<?= site_url('provider/profile/edit') ?>" class="btn btn-outline-secondary btn-sm"><i class="bi bi-sliders me-1"></i>Manage Offerings &amp; Tags</a>
             </div>
         <?php endif; ?>
         <?php if ($role === 'admin'): ?>

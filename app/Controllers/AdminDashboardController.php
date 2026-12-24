@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\SlugHelper;
 use App\Models\BookingModel;
 use App\Models\CategoryModel;
 use App\Models\ComplaintModel;
@@ -9,6 +10,7 @@ use App\Models\JobRequestModel;
 use App\Models\NotificationModel;
 use App\Models\ProviderProfileModel;
 use App\Models\ServiceModel;
+use App\Models\TagModel;
 use App\Models\UserModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\RedirectResponse;
@@ -36,6 +38,8 @@ class AdminDashboardController extends BaseController
             'completed_bookings'    => $db->table('bookings')->where('status', 'completed')->countAllResults(),
             'open_complaints'       => $db->table('complaints')->whereIn('status', ['open', 'under_review'])->countAllResults(),
             'total_reviews'         => $db->table('reviews')->countAllResults(),
+            'pending_tags'          => $db->table('tags')->where('status', 'pending')->countAllResults(),
+            'approved_tags'         => $db->table('tags')->where('status', 'approved')->countAllResults(),
         ];
 
         $pendingProviders = $db->table('provider_profiles pp')
@@ -157,10 +161,20 @@ class AdminDashboardController extends BaseController
         $categoryId = (int) ($this->request->getGet('category_id') ?? 0);
         $search     = trim((string) ($this->request->getGet('q') ?? ''));
 
+        $services = (new ServiceModel())->getWithCategory($categoryId > 0 ? $categoryId : null, $search);
+        $tagModel = new TagModel();
+        $serviceIds = array_map(static fn (array $s): int => (int) $s['id'], $services);
+        $tagsByService = $tagModel->getTagsForServicesBulk($serviceIds);
+        foreach ($services as &$srv) {
+            $srv['tags'] = $tagsByService[(int) $srv['id']] ?? [];
+        }
+        unset($srv);
+
         return view('admin/catalog/index', [
             'title'            => 'Categories & Services — Karigar Admin',
             'categories'       => (new CategoryModel())->getAllWithServiceCounts(),
-            'services'         => (new ServiceModel())->getWithCategory($categoryId > 0 ? $categoryId : null, $search),
+            'services'         => $services,
+            'approvedTags'     => $tagModel->getApprovedTags(),
             'selectedCategory' => $categoryId,
             'search'           => $search,
         ]);
@@ -224,11 +238,18 @@ class AdminDashboardController extends BaseController
             return redirect()->back()->withInput()->with('error', 'A service with this name already exists in the selected category.');
         }
 
-        $serviceModel->insert([
+        $slug = SlugHelper::uniqueSlug(Database::connect(), 'services', $name);
+        $serviceId = (int) $serviceModel->insert([
             'category_id' => $categoryId,
             'name'        => $name,
+            'slug'        => $slug,
             'description' => trim((string) $this->request->getPost('description')) ?: null,
-        ]);
+        ], true);
+
+        $tagIds = $this->request->getPost('tag_ids');
+        if (is_array($tagIds)) {
+            (new TagModel())->syncServiceTags($serviceId, $tagIds);
+        }
 
         return redirect()->to('/admin/catalog')->with('success', 'Service created.');
     }
@@ -260,11 +281,19 @@ class AdminDashboardController extends BaseController
             return redirect()->back()->withInput()->with('error', 'Another service with this name already exists in the selected category.');
         }
 
+        $slug = SlugHelper::uniqueSlug(Database::connect(), 'services', $name, $id);
         $serviceModel->update($id, [
             'category_id' => $categoryId,
             'name'        => $name,
+            'slug'        => $slug,
             'description' => trim((string) $this->request->getPost('description')) ?: null,
         ]);
+
+        if ($this->request->getPost('tags_submitted') === '1' || $this->request->getPost('tag_ids') !== null) {
+            $tagIds = $this->request->getPost('tag_ids');
+            $tagIds = is_array($tagIds) ? $tagIds : [];
+            (new TagModel())->syncServiceTags($id, $tagIds);
+        }
 
         return redirect()->to('/admin/catalog')->with('success', 'Service updated.');
     }

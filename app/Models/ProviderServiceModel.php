@@ -15,6 +15,7 @@ class ProviderServiceModel extends Model
     protected $allowedFields    = [
         'provider_id',
         'service_id',
+        'starting_price',
     ];
 
     protected $useTimestamps = false;
@@ -28,10 +29,27 @@ class ProviderServiceModel extends Model
         return array_map(static fn (array $row): int => (int) $row['service_id'], $rows);
     }
 
+    /**
+     * @return array<int, float|null> Map of service_id => starting_price
+     */
+    public function getServicePricesForProvider(int $providerId): array
+    {
+        $rows = $this->select('service_id, starting_price')
+            ->where('provider_id', $providerId)
+            ->findAll();
+
+        $map = [];
+        foreach ($rows as $row) {
+            $map[(int) $row['service_id']] = $row['starting_price'] !== null ? (float) $row['starting_price'] : null;
+        }
+
+        return $map;
+    }
+
     public function getDetailedServicesForProvider(int $providerId): array
     {
         return $this->db->table('provider_services ps')
-            ->select('s.id, s.name, s.description, c.id AS category_id, c.name AS category_name')
+            ->select('s.id, s.name, s.slug, s.description, ps.starting_price, c.id AS category_id, c.name AS category_name')
             ->join('services s', 's.id = ps.service_id')
             ->join('categories c', 'c.id = s.category_id')
             ->where('ps.provider_id', $providerId)
@@ -41,7 +59,11 @@ class ProviderServiceModel extends Model
             ->getResultArray();
     }
 
-    public function syncServicesForProvider(int $providerId, array $serviceIds): void
+    /**
+     * @param int[] $serviceIds
+     * @param array<int|string, mixed> $startingPrices Optional map of service_id => price
+     */
+    public function syncServicesForProvider(int $providerId, array $serviceIds, array $startingPrices = []): void
     {
         $cleanIds = array_values(array_unique(array_filter(
             array_map('intval', $serviceIds),
@@ -60,10 +82,17 @@ class ProviderServiceModel extends Model
             $now  = date('Y-m-d H:i:s');
             $rows = [];
             foreach ($validIds as $sid) {
+                $sidInt = (int) $sid;
+                $rawPrice = $startingPrices[$sidInt] ?? ($startingPrices[(string) $sidInt] ?? null);
+                $price = ($rawPrice !== null && $rawPrice !== '' && is_numeric($rawPrice) && (float) $rawPrice > 0)
+                    ? round((float) $rawPrice, 2)
+                    : null;
+
                 $rows[] = [
-                    'provider_id' => $providerId,
-                    'service_id'  => (int) $sid,
-                    'created_at'  => $now,
+                    'provider_id'    => $providerId,
+                    'service_id'     => $sidInt,
+                    'starting_price' => $price,
+                    'created_at'     => $now,
                 ];
             }
 

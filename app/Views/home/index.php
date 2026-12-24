@@ -9,19 +9,31 @@
             </span>
             <h1 class="display-6 fw-bold mb-3">Find trusted local services &amp; skilled professionals for every job.</h1>
             <p class="text-muted mb-4">
-                Browse verified local service providers by city and area—or post a job request in minutes to compare transparent quotations and book with confidence.
+                Browse verified local service providers by skill, tag, city, and area—or post a job request in minutes to compare transparent quotations and book with confidence.
             </p>
-            <form action="<?= site_url('providers') ?>" method="get" class="row g-2 mb-3">
+            <form action="<?= site_url('search') ?>" method="get" class="row g-2 mb-3">
                 <div class="col-sm-6">
-                    <input type="text" name="q" class="form-control" placeholder="Service or skill (e.g. Electrician)">
+                    <div class="karigar-suggest-wrap">
+                        <input type="text" name="q" class="form-control" data-karigar-suggest autocomplete="off" placeholder="Search service, skill, tag, or provider...">
+                    </div>
                 </div>
                 <div class="col-sm-4">
                     <input type="text" name="city" class="form-control" placeholder="City (e.g. Mardan)">
                 </div>
                 <div class="col-sm-2 d-grid">
-                    <button type="submit" class="btn btn-primary">Search</button>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-search me-1 d-sm-none"></i>Search</button>
                 </div>
             </form>
+            <?php if (! empty($popularTags)): ?>
+                <div class="mb-3 d-flex flex-wrap align-items-center gap-1">
+                    <span class="small text-muted me-1"><i class="bi bi-fire text-warning me-1"></i>Popular:</span>
+                    <?php foreach (array_slice($popularTags, 0, 7) as $tag): ?>
+                        <a href="<?= site_url('search?tag=' . urlencode((string) $tag['slug'])) ?>" class="tag-chip tag-chip-sm">
+                            #<?= esc($tag['name']) ?>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
             <div class="d-flex flex-wrap gap-2">
                 <?php if (session()->get('isLoggedIn') && session()->get('user_role') === 'customer'): ?>
                     <a href="<?= site_url('customer/jobs/create') ?>" class="btn btn-primary">
@@ -36,7 +48,7 @@
                     <i class="bi bi-grid me-1"></i>Browse Services
                 </a>
                 <a href="<?= site_url('providers') ?>" class="btn btn-outline-secondary">
-                    <i class="bi bi-search me-1"></i>Find Providers
+                    <i class="bi bi-people me-1"></i>Find Providers
                 </a>
             </div>
         </div>
@@ -46,8 +58,8 @@
                 <div class="d-flex gap-3 mb-3">
                     <span class="badge bg-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:32px;height:32px;">1</span>
                     <div>
-                        <div class="fw-semibold small">Browse Services or Post a Job</div>
-                        <div class="text-muted small">Discover verified local providers by city &amp; area, or post a job request with up to 3 photos.</div>
+                        <div class="fw-semibold small">Search Services, Tags or Post a Job</div>
+                        <div class="text-muted small">Discover verified local providers by skill, tag, rating, price &amp; area—or post a job with up to 3 photos.</div>
                     </div>
                 </div>
                 <div class="d-flex gap-3 mb-3">
