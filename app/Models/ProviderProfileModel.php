@@ -50,7 +50,7 @@ class ProviderProfileModel extends Model
             ->join('reviews r', 'r.provider_id = pp.id', 'left')
             ->where('u.role', 'provider')
             ->groupBy('pp.id')
-            ->orderBy("FIELD(pp.verification_status, 'verified', 'pending', 'rejected')", '', false)
+            ->orderBy("CASE WHEN pp.verification_status = 'verified' THEN 0 WHEN pp.verification_status = 'pending' THEN 1 ELSE 2 END", '', false)
             ->orderBy('avg_rating', 'DESC')
             ->orderBy('pp.experience', 'DESC');
 

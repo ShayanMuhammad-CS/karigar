@@ -5,8 +5,12 @@ use CodeIgniter\Router\RouteCollection;
 /** @var RouteCollection $routes */
 $routes->get('/', 'Home::index');
 
-// Public / Customer Catalog & Provider Discovery Routes
+// Public / Customer Catalog, Tagging & Provider Discovery Routes
+$routes->get('search', 'SearchController::index');
+$routes->get('search/suggest', 'SearchController::suggest');
+$routes->get('sitemap.xml', 'SearchController::sitemap');
 $routes->get('services', 'CatalogController::services');
+$routes->get('services/(:segment)', 'CatalogController::serviceDetail/$1');
 $routes->get('providers', 'CatalogController::providers');
 $routes->get('providers/(:num)', 'CatalogController::providerDetail/$1');
 
@@ -48,6 +52,7 @@ $routes->post('customer/bookings/(:num)/review', 'BookingEngagementController::s
 $routes->get('provider/dashboard', 'DashboardController::provider', ['filter' => ['auth', 'role:provider']]);
 $routes->get('provider/profile/edit', 'ProviderProfileController::edit', ['filter' => ['auth', 'role:provider']]);
 $routes->post('provider/profile/update', 'ProviderProfileController::update', ['filter' => ['auth', 'role:provider']]);
+$routes->post('provider/tags/suggest', 'ProviderProfileController::suggestTag', ['filter' => ['auth', 'role:provider']]);
 $routes->get('provider/jobs', 'ProviderJobController::index', ['filter' => ['auth', 'role:provider']]);
 $routes->get('provider/jobs/(:num)', 'ProviderJobController::show/$1', ['filter' => ['auth', 'role:provider']]);
 $routes->post('provider/jobs/(:num)/quote', 'ProviderQuotationController::submit/$1', ['filter' => ['auth', 'role:provider']]);
@@ -66,6 +71,12 @@ $routes->get('admin/users', 'AdminDashboardController::users', ['filter' => ['au
 $routes->post('admin/users/(:num)/toggle-status', 'AdminDashboardController::toggleUserStatus/$1', ['filter' => ['auth', 'role:admin']]);
 $routes->post('admin/providers/(:num)/verify', 'AdminDashboardController::verifyProvider/$1', ['filter' => ['auth', 'role:admin']]);
 $routes->get('admin/catalog', 'AdminDashboardController::catalog', ['filter' => ['auth', 'role:admin']]);
+$routes->get('admin/tags', 'AdminTagController::index', ['filter' => ['auth', 'role:admin']]);
+$routes->post('admin/tags', 'AdminTagController::create', ['filter' => ['auth', 'role:admin']]);
+$routes->post('admin/tags/(:num)/update', 'AdminTagController::update/$1', ['filter' => ['auth', 'role:admin']]);
+$routes->post('admin/tags/(:num)/approve', 'AdminTagController::approve/$1', ['filter' => ['auth', 'role:admin']]);
+$routes->post('admin/tags/(:num)/reject', 'AdminTagController::reject/$1', ['filter' => ['auth', 'role:admin']]);
+$routes->post('admin/tags/(:num)/delete', 'AdminTagController::delete/$1', ['filter' => ['auth', 'role:admin']]);
 $routes->post('admin/categories', 'AdminDashboardController::createCategory', ['filter' => ['auth', 'role:admin']]);
 $routes->post('admin/categories/(:num)/update', 'AdminDashboardController::updateCategory/$1', ['filter' => ['auth', 'role:admin']]);
 $routes->post('admin/services', 'AdminDashboardController::createService', ['filter' => ['auth', 'role:admin']]);

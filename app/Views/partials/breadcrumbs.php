@@ -10,6 +10,11 @@ $crumbs = [
 
 if ($path === 'services') {
     $crumbs[] = ['label' => 'Services', 'url' => null];
+} elseif (preg_match('#^services/[a-z0-9\-]+$#', $path)) {
+    $crumbs[] = ['label' => 'Services', 'url' => site_url('services')];
+    $crumbs[] = ['label' => 'Service Details', 'url' => null];
+} elseif ($path === 'search') {
+    $crumbs[] = ['label' => 'Search', 'url' => null];
 } elseif ($path === 'providers') {
     $crumbs[] = ['label' => 'Find Providers', 'url' => null];
 } elseif (preg_match('#^providers/\d+$#', $path)) {

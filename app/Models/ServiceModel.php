@@ -15,6 +15,7 @@ class ServiceModel extends Model
     protected $allowedFields    = [
         'category_id',
         'name',
+        'slug',
         'description',
     ];
 
@@ -22,6 +23,18 @@ class ServiceModel extends Model
     protected $dateFormat    = 'datetime';
     protected $createdField  = 'created_at';
     protected $updatedField  = 'updated_at';
+
+    public function findBySlug(string $slug): ?array
+    {
+        $row = $this->db->table('services s')
+            ->select('s.*, c.name AS category_name, c.description AS category_description')
+            ->join('categories c', 'c.id = s.category_id')
+            ->where('s.slug', $slug)
+            ->get()
+            ->getRowArray();
+
+        return is_array($row) ? $row : null;
+    }
 
     public function getWithCategory(?int $categoryId = null, string $search = ''): array
     {

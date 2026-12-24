@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\ProviderProfileModel;
+use App\Models\TagModel;
 use App\Models\UserModel;
 
 class DashboardController extends BaseController
@@ -18,14 +19,29 @@ class DashboardController extends BaseController
 
     public function provider(): string
     {
+        $userId        = (int) session()->get('user_id');
         $providerModel = new ProviderProfileModel();
-        $profile       = $providerModel->findByUserId((int) session()->get('user_id'));
+        $profile       = $providerModel->findByUserId($userId);
+
+        $providerTags = [];
+        $pendingSuggestionsCount = 0;
+        if (is_array($profile)) {
+            $tagModel                = new TagModel();
+            $providerTags            = $tagModel->getTagsForProvider((int) $profile['id']);
+            $suggestions             = $tagModel->getProviderSuggestions($userId);
+            $pendingSuggestionsCount = count(array_filter(
+                $suggestions,
+                static fn (array $s): bool => $s['status'] === 'pending'
+            ));
+        }
 
         return view('dashboard/index', [
-            'title'           => 'Provider Dashboard — Karigar',
-            'heading'         => 'Service Provider Dashboard',
-            'role'            => 'provider',
-            'providerProfile' => $profile,
+            'title'                   => 'Provider Dashboard — Karigar',
+            'heading'                 => 'Service Provider Dashboard',
+            'role'                    => 'provider',
+            'providerProfile'         => $profile,
+            'providerTags'            => $providerTags,
+            'pendingSuggestionsCount' => $pendingSuggestionsCount,
         ]);
     }
 

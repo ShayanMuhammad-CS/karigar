@@ -37,6 +37,17 @@ $bookUrl = site_url('customer/jobs/create?city=' . urlencode((string) ($provider
 
         <p class="mb-3"><?= esc($provider['description'] ?? 'No description provided.') ?></p>
 
+        <?php if (! empty($tags)): ?>
+            <div class="d-flex flex-wrap align-items-center gap-1 mb-3">
+                <span class="small text-muted fw-semibold me-1"><i class="bi bi-tags text-primary me-1"></i>Skills &amp; Tags:</span>
+                <?php foreach ($tags as $t): ?>
+                    <a href="<?= site_url('search?tag=' . urlencode((string) $t['slug'])) ?>" class="tag-chip tag-chip-sm">
+                        #<?= esc($t['name']) ?>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+
         <div class="d-flex flex-wrap gap-2 mb-4">
             <a href="<?= $bookUrl ?>" class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1">
                 <i class="bi bi-calendar-plus"></i><span>Book / Request Quote</span>
@@ -79,9 +90,20 @@ $bookUrl = site_url('customer/jobs/create?city=' . urlencode((string) ($provider
             <div class="row g-3">
                 <?php foreach ($services as $srv): ?>
                     <div class="col-md-6">
-                        <div class="border rounded p-3 h-100">
-                            <span class="badge bg-light text-primary border mb-1"><?= esc($srv['category_name']) ?></span>
-                            <h2 class="h6 mb-1"><?= esc($srv['name']) ?></h2>
+                        <div class="border rounded p-3 h-100 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="badge bg-light text-primary border"><?= esc($srv['category_name']) ?></span>
+                                <?php if (! empty($srv['starting_price'])): ?>
+                                    <span class="small text-success fw-semibold">From PKR <?= number_format((float) $srv['starting_price'], 0) ?></span>
+                                <?php endif; ?>
+                            </div>
+                            <h2 class="h6 mb-1">
+                                <?php if (! empty($srv['slug'])): ?>
+                                    <a href="<?= site_url('services/' . $srv['slug']) ?>" class="text-decoration-none text-dark"><?= esc($srv['name']) ?></a>
+                                <?php else: ?>
+                                    <?= esc($srv['name']) ?>
+                                <?php endif; ?>
+                            </h2>
                             <p class="small text-muted mb-0"><?= esc($srv['description'] ?? '') ?></p>
                         </div>
                     </div>

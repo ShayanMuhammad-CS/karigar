@@ -19,6 +19,19 @@ $dashUrl     = match ($userRole) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= esc($title ?? 'Karigar') ?></title>
+    <?php if (! empty($metaDescription)): ?>
+        <meta name="description" content="<?= esc($metaDescription) ?>">
+        <meta property="og:description" content="<?= esc($metaDescription) ?>">
+    <?php endif; ?>
+    <meta property="og:title" content="<?= esc($title ?? 'Karigar') ?>">
+    <meta property="og:type" content="website">
+    <?php if (! empty($canonicalUrl)): ?>
+        <link rel="canonical" href="<?= esc($canonicalUrl) ?>">
+        <meta property="og:url" content="<?= esc($canonicalUrl) ?>">
+    <?php endif; ?>
+    <?php if (! empty($jsonLd) && is_array($jsonLd)): ?>
+        <script type="application/ld+json"><?= json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
+    <?php endif; ?>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" crossorigin="anonymous">
     <link href="<?= base_url('assets/css/app.css') ?>" rel="stylesheet">
@@ -39,7 +52,10 @@ $dashUrl     = match ($userRole) {
                         <a class="nav-link <?= str_starts_with($currentPath, 'services') ? 'active' : '' ?>" href="<?= site_url('services') ?>"><i class="bi bi-grid"></i><span>Services</span></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= str_starts_with($currentPath, 'providers') ? 'active' : '' ?>" href="<?= site_url('providers') ?>"><i class="bi bi-search"></i><span>Find Providers</span></a>
+                        <a class="nav-link <?= str_starts_with($currentPath, 'providers') ? 'active' : '' ?>" href="<?= site_url('providers') ?>"><i class="bi bi-people"></i><span>Find Providers</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= str_starts_with($currentPath, 'search') ? 'active' : '' ?>" href="<?= site_url('search') ?>"><i class="bi bi-search"></i><span>Search</span></a>
                     </li>
                     <?php if ($isLoggedIn && $userRole === 'customer'): ?>
                         <li class="nav-item">
@@ -147,6 +163,14 @@ $dashUrl     = match ($userRole) {
         <?= $this->renderSection('content') ?>
     </main>
 
+    <script>
+        window.KARIGAR_URLS = {
+            suggest: '<?= site_url('search/suggest') ?>',
+            search: '<?= site_url('search') ?>',
+            services: '<?= site_url('services') ?>',
+            providers: '<?= site_url('providers') ?>'
+        };
+    </script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
     <script src="<?= base_url('assets/js/app.js') ?>"></script>

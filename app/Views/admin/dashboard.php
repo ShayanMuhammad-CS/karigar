@@ -6,9 +6,12 @@
         <h1 class="h3 mb-1">Admin Dashboard</h1>
         <p class="text-muted mb-0">Marketplace overview, verification queues, and moderation alerts.</p>
     </div>
-    <div class="d-flex gap-2">
+    <div class="d-flex flex-wrap gap-2">
         <a href="<?= site_url('admin/users?verification=pending') ?>" class="btn btn-sm btn-outline-primary">
             <i class="bi bi-shield-check me-1"></i>Pending Verifications (<?= (int) $stats['pending_verifications'] ?>)
+        </a>
+        <a href="<?= site_url('admin/tags?status=pending') ?>" class="btn btn-sm btn-outline-warning">
+            <i class="bi bi-tags me-1"></i>Pending Tags (<?= (int) ($stats['pending_tags'] ?? 0) ?>)
         </a>
         <a href="<?= site_url('admin/complaints?status=open') ?>" class="btn btn-sm btn-outline-danger">
             <i class="bi bi-flag me-1"></i>Open Complaints (<?= (int) $stats['open_complaints'] ?>)

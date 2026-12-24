@@ -104,6 +104,13 @@
                                 <td>
                                     <div class="fw-semibold small"><?= esc($srv['name']) ?></div>
                                     <div class="text-muted" style="font-size: 0.75rem;"><?= esc($srv['description'] ?? '') ?></div>
+                                    <?php if (! empty($srv['tags'])): ?>
+                                        <div class="d-flex flex-wrap gap-1 mt-1">
+                                            <?php foreach ($srv['tags'] as $st): ?>
+                                                <span class="badge bg-light text-dark border fw-normal" style="font-size: 0.68rem;">#<?= esc($st['name']) ?></span>
+                                            <?php endforeach; ?>
+                                        </div>
+                                    <?php endif; ?>
                                 </td>
                                 <td><span class="badge bg-light text-primary border"><?= esc($srv['category_name']) ?></span></td>
                                 <td class="text-end">
@@ -116,6 +123,7 @@
                                         data-category-id="<?= (int) $srv['category_id'] ?>"
                                         data-name="<?= esc($srv['name']) ?>"
                                         data-description="<?= esc($srv['description'] ?? '') ?>"
+                                        data-tag-ids="<?= esc(implode(',', array_column($srv['tags'] ?? [], 'id'))) ?>"
                                     >
                                         Edit
                                     </button>
@@ -210,10 +218,23 @@
                         <label for="srv-name" class="form-label">Name</label>
                         <input type="text" class="form-control" id="srv-name" name="name" required>
                     </div>
-                    <div class="mb-0">
+                    <div class="mb-3">
                         <label for="srv-desc" class="form-label">Description</label>
                         <textarea class="form-control" id="srv-desc" name="description" rows="3"></textarea>
                     </div>
+                    <?php if (! empty($approvedTags)): ?>
+                        <div class="mb-0">
+                            <label class="form-label small fw-semibold">Tags</label>
+                            <div class="border rounded p-2 d-flex flex-wrap gap-2" style="max-height: 150px; overflow-y: auto;">
+                                <?php foreach ($approvedTags as $t): ?>
+                                    <div class="form-check form-check-inline mb-0">
+                                        <input class="form-check-input" type="checkbox" name="tag_ids[]" value="<?= (int) $t['id'] ?>" id="new-srv-tag-<?= (int) $t['id'] ?>">
+                                        <label class="form-check-label small" for="new-srv-tag-<?= (int) $t['id'] ?>">#<?= esc($t['name']) ?></label>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+                    <?php endif; ?>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
@@ -230,6 +251,7 @@
         <div class="modal-content">
             <form id="edit-service-form" action="" method="post">
                 <?= csrf_field() ?>
+                <input type="hidden" name="tags_submitted" value="1">
                 <div class="modal-header">
                     <h2 class="modal-title h5">Edit Service</h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -247,10 +269,23 @@
                         <label for="edit-srv-name" class="form-label">Name</label>
                         <input type="text" class="form-control" id="edit-srv-name" name="name" required>
                     </div>
-                    <div class="mb-0">
+                    <div class="mb-3">
                         <label for="edit-srv-desc" class="form-label">Description</label>
                         <textarea class="form-control" id="edit-srv-desc" name="description" rows="3"></textarea>
                     </div>
+                    <?php if (! empty($approvedTags)): ?>
+                        <div class="mb-0">
+                            <label class="form-label small fw-semibold">Tags</label>
+                            <div class="border rounded p-2 d-flex flex-wrap gap-2" style="max-height: 150px; overflow-y: auto;">
+                                <?php foreach ($approvedTags as $t): ?>
+                                    <div class="form-check form-check-inline mb-0">
+                                        <input class="form-check-input edit-srv-tag-cb" type="checkbox" name="tag_ids[]" value="<?= (int) $t['id'] ?>" id="edit-srv-tag-<?= (int) $t['id'] ?>">
+                                        <label class="form-check-label small" for="edit-srv-tag-<?= (int) $t['id'] ?>">#<?= esc($t['name']) ?></label>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+                    <?php endif; ?>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
@@ -278,6 +313,11 @@ $(function () {
         $('#edit-srv-cat').val($(this).data('category-id'));
         $('#edit-srv-name').val($(this).data('name'));
         $('#edit-srv-desc').val($(this).data('description'));
+        var rawTags = String($(this).data('tag-ids') || '');
+        var ids = rawTags ? rawTags.split(',').map(function (v) { return $.trim(v); }) : [];
+        $('.edit-srv-tag-cb').each(function () {
+            $(this).prop('checked', ids.indexOf(String($(this).val())) !== -1);
+        });
         $('#edit-service-form').attr('action', srvBase + '/' + $(this).data('id') + '/update');
     });
 });

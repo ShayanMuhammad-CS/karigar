@@ -11,5 +11,6 @@ class DatabaseSeeder extends Seeder
         $this->call(CategoriesAndServicesSeeder::class);
         $this->call(UsersAndProvidersSeeder::class);
         $this->call(MarketplaceSampleSeeder::class);
+        $this->call(TagsSeeder::class);
     }
 }

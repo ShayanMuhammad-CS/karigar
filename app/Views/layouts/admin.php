@@ -8,6 +8,7 @@ $navItems = [
     ['url' => 'admin/dashboard', 'icon' => 'bi-speedometer2', 'label' => 'Dashboard', 'match' => 'admin/dashboard'],
     ['url' => 'admin/users', 'icon' => 'bi-people', 'label' => 'Users & Providers', 'match' => 'admin/users'],
     ['url' => 'admin/catalog', 'icon' => 'bi-grid', 'label' => 'Categories & Services', 'match' => 'admin/catalog'],
+    ['url' => 'admin/tags', 'icon' => 'bi-tags', 'label' => 'Tags & Suggestions', 'match' => 'admin/tags'],
     ['url' => 'admin/jobs', 'icon' => 'bi-briefcase', 'label' => 'Job Requests', 'match' => 'admin/jobs'],
     ['url' => 'admin/bookings', 'icon' => 'bi-calendar-check', 'label' => 'Bookings', 'match' => 'admin/bookings'],
     ['url' => 'admin/complaints', 'icon' => 'bi-flag', 'label' => 'Complaints', 'match' => 'admin/complaints'],
